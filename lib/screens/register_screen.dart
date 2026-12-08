@@ -5,6 +5,8 @@ import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
 import '../widgets/widgets.dart';
 import 'main_navigation_screen.dart';
+import 'account_setup_screen.dart';
+import '../data/app_store.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -20,13 +22,57 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _confirmPasswordController =
       TextEditingController();
 
-  bool _agreeTerms = true;
+  bool _agreeTerms = false;
+  bool _busy = false;
+  String? _error;
 
-  void _register() {
-    Navigator.of(context).pushAndRemoveUntil(
-      AppSlideRoute(page: const MainNavigationScreen()),
-      (route) => false,
-    );
+  Future<void> _register() async {
+    if (_busy) return;
+    final name = _nameController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    final error = name.isEmpty
+        ? 'Nhập họ và tên.'
+        : !AppStore.validEmail(email)
+        ? 'Nhập email hợp lệ.'
+        : password.length < 8
+        ? 'Mật khẩu cần ít nhất 8 ký tự.'
+        : password != _confirmPasswordController.text
+        ? 'Mật khẩu xác nhận không khớp.'
+        : !_agreeTerms
+        ? 'Hãy đồng ý với điều khoản sử dụng.'
+        : null;
+    setState(() => _error = error);
+    if (error != null) return;
+    setState(() => _busy = true);
+    try {
+      final verified = await Navigator.of(
+        context,
+      ).push(AppSlideRoute<bool>(page: VerifyAccountScreen(email: email)));
+      if (!mounted || verified != true) return;
+      final profile = await Navigator.of(context).push(
+        AppSlideRoute<Map<String, dynamic>>(
+          page: ProfileSetupScreen(name: name),
+        ),
+      );
+      if (!mounted || profile == null) return;
+      final created = await AppStore.read(
+        context,
+      ).register(name, email, password, initialProfile: profile);
+      if (!mounted) return;
+      if (created) {
+        Navigator.of(context).pushAndRemoveUntil(
+          AppSlideRoute(page: const MainNavigationScreen()),
+          (_) => false,
+        );
+      } else {
+        setState(() => _error = 'Email này đã được sử dụng.');
+      }
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Chưa thể lưu tài khoản.');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   @override
@@ -228,11 +274,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: AppTheme.space24),
 
                   // Nút Đăng ký
+                  if (_error case final message?)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppTheme.space8),
+                      child: Text(
+                        message,
+                        style: AppTheme.bodySmall.copyWith(
+                          color: AppColors.error,
+                        ),
+                      ),
+                    ),
                   AppButton(
                     text: 'Đăng ký',
                     height: 52,
                     borderRadius: 12,
-                    onPressed: _agreeTerms ? _register : null,
+                    onPressed: _busy ? null : _register,
                   ),
 
                   const SizedBox(height: AppTheme.space24),
@@ -317,10 +373,7 @@ class _SocialButton extends StatelessWidget {
   final String iconPath;
   final VoidCallback onTap;
 
-  const _SocialButton({
-    required this.iconPath,
-    required this.onTap,
-  });
+  const _SocialButton({required this.iconPath, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

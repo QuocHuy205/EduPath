@@ -3,12 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-enum AppButtonVariant {
-  primary,
-  secondary,
-  outline,
-  danger,
-}
+enum AppButtonVariant { primary, secondary, outline, danger }
 
 class AppButton extends StatelessWidget {
   final String text;
@@ -102,10 +97,7 @@ class AppButton extends StatelessWidget {
         color: onPressed == null
             ? backgroundColor.withValues(alpha: 0.5)
             : backgroundColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: borderSide,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: radius, side: borderSide),
         child: InkWell(
           onTap: isLoading ? null : onPressed,
           borderRadius: radius,

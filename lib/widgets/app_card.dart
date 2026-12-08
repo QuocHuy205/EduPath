@@ -2,11 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-enum AppCardVariant {
-  standard,
-  highlight,
-  flat,
-}
+enum AppCardVariant { standard, highlight, flat }
 
 class AppCard extends StatelessWidget {
   final Widget child;

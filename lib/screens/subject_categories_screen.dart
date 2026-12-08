@@ -5,15 +5,13 @@ import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
 import '../data/mock_data.dart';
 import 'search_screen.dart';
+import 'search_result_screen.dart';
 import 'main_navigation_screen.dart';
 
 class SubjectCategoriesScreen extends StatefulWidget {
   final bool showBackButton;
 
-  const SubjectCategoriesScreen({
-    super.key,
-    this.showBackButton = true,
-  });
+  const SubjectCategoriesScreen({super.key, this.showBackButton = true});
 
   @override
   State<SubjectCategoriesScreen> createState() =>
@@ -26,6 +24,11 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final categories = switch (_selectedFilter) {
+      1 => MockData.categories.where((item) => item.id != 'english').toList(),
+      2 => MockData.categories.where((item) => item.id == 'english').toList(),
+      _ => MockData.categories,
+    };
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -83,9 +86,9 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
               // Ô tìm kiếm môn học
               GestureDetector(
                 onTap: () {
-                  Navigator.of(context).push(
-                    AppSlideRoute(page: const SearchScreen()),
-                  );
+                  Navigator.of(
+                    context,
+                  ).push(AppSlideRoute(page: const SearchScreen()));
                 },
                 child: Container(
                   height: 48,
@@ -181,9 +184,9 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
                   mainAxisSpacing: AppTheme.space12,
                   childAspectRatio: 1.15,
                 ),
-                itemCount: MockData.categories.length,
+                itemCount: categories.length,
                 itemBuilder: (context, index) {
-                  final cat = MockData.categories[index];
+                  final cat = categories[index];
                   return Container(
                     decoration: BoxDecoration(
                       color: cat.backgroundColor,
@@ -192,9 +195,17 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
                     child: Material(
                       color: Colors.transparent,
                       child: InkWell(
-                        onTap: () {},
-                        borderRadius:
-                            BorderRadius.circular(AppTheme.radiusCard),
+                        onTap: () => Navigator.of(context).push(
+                          AppSlideRoute(
+                            page: SearchResultScreen(
+                              initialQuery: '',
+                              category: cat.title,
+                            ),
+                          ),
+                        ),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -238,10 +249,7 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
               decoration: const BoxDecoration(
                 color: AppColors.cardBackground,
                 border: Border(
-                  top: BorderSide(
-                    color: AppColors.border,
-                    width: 1,
-                  ),
+                  top: BorderSide(color: AppColors.border, width: 1),
                 ),
               ),
               child: SafeArea(
@@ -259,9 +267,11 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
                         onTap: () {
                           Navigator.of(context).pushAndRemoveUntil(
                             PageRouteBuilder(
-                              pageBuilder: (context, animation,
-                                      secondaryAnimation) =>
-                                  const MainNavigationScreen(initialIndex: 0),
+                              pageBuilder:
+                                  (context, animation, secondaryAnimation) =>
+                                      const MainNavigationScreen(
+                                        initialIndex: 0,
+                                      ),
                               transitionDuration: Duration.zero,
                             ),
                             (route) => false,
@@ -273,28 +283,44 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
                         label: 'Khám phá',
                         icon: Icons.search_rounded,
                         isSelected: true,
-                        onTap: () {},
+                        onTap: () => Navigator.of(context).pushReplacement(
+                          AppSlideRoute(
+                            page: MainNavigationScreen(initialIndex: 1),
+                          ),
+                        ),
                       ),
                       _buildCatNavItem(
                         context,
                         label: 'Học tập',
                         icon: Icons.article_outlined,
                         isSelected: false,
-                        onTap: () {},
+                        onTap: () => Navigator.of(context).pushReplacement(
+                          AppSlideRoute(
+                            page: MainNavigationScreen(initialIndex: 2),
+                          ),
+                        ),
                       ),
                       _buildCatNavItem(
                         context,
                         label: 'Yêu thích',
                         icon: Icons.favorite_outline_rounded,
                         isSelected: false,
-                        onTap: () {},
+                        onTap: () => Navigator.of(context).pushReplacement(
+                          AppSlideRoute(
+                            page: MainNavigationScreen(initialIndex: 3),
+                          ),
+                        ),
                       ),
                       _buildCatNavItem(
                         context,
                         label: 'Cá nhân',
                         icon: Icons.person_outline_rounded,
                         isSelected: false,
-                        onTap: () {},
+                        onTap: () => Navigator.of(context).pushReplacement(
+                          AppSlideRoute(
+                            page: MainNavigationScreen(initialIndex: 4),
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -319,11 +345,7 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              color: color,
-              size: 22,
-            ),
+            Icon(icon, color: color, size: 22),
             const SizedBox(height: 4),
             Text(
               label,

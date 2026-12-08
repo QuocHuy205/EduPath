@@ -3,12 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-enum AppChipType {
-  success,
-  warning,
-  error,
-  info,
-}
+enum AppChipType { success, warning, error, info }
 
 class AppChip extends StatelessWidget {
   final String label;

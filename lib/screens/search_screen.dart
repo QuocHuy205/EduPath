@@ -4,16 +4,18 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
 import '../data/mock_data.dart';
+import '../data/app_store.dart';
+import '../data/course_catalog.dart';
+import 'course_detail_screen.dart';
 import 'search_filter_screen.dart';
 import 'main_navigation_screen.dart';
+import 'search_result_screen.dart';
 
 class SearchScreen extends StatefulWidget {
   final bool showBackButton;
+  final ValueChanged<int>? onSelectTab;
 
-  const SearchScreen({
-    super.key,
-    this.showBackButton = true,
-  });
+  const SearchScreen({super.key, this.showBackButton = true, this.onSelectTab});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -22,10 +24,47 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
 
-  void _openFilter() {
-    Navigator.of(context).push(
-      AppSlideRoute(page: const SearchFilterScreen()),
+  SearchFilters _filters = const SearchFilters();
+
+  Future<void> _search(String query) async {
+    final value = query.trim();
+    if (value.isNotEmpty) {
+      try {
+        await AppStore.read(context).rememberSearch(value);
+      } catch (_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Chưa lưu được lịch sử tìm kiếm.')),
+        );
+      }
+    }
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      AppSlideRoute(
+        page: SearchResultScreen(initialQuery: value, filters: _filters),
+      ),
     );
+  }
+
+  Future<void> _openFilter() async {
+    final picked = await Navigator.of(context).push(
+      AppSlideRoute<SearchFilters>(page: SearchFilterScreen(initial: _filters)),
+    );
+    if (!mounted || picked == null) return;
+    setState(() => _filters = picked);
+    await _search(_searchController.text);
+  }
+
+  void _openTab(int index) {
+    final callback = widget.onSelectTab;
+    if (callback != null) {
+      callback(index);
+      Navigator.of(context).pop();
+    } else {
+      Navigator.of(context).pushReplacement(
+        AppSlideRoute(page: MainNavigationScreen(initialIndex: index)),
+      );
+    }
   }
 
   @override
@@ -36,6 +75,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final store = AppStore.watch(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -112,6 +152,8 @@ class _SearchScreenState extends State<SearchScreen> {
                     Expanded(
                       child: TextField(
                         controller: _searchController,
+                        textInputAction: TextInputAction.search,
+                        onSubmitted: _search,
                         decoration: InputDecoration(
                           hintText: 'Tìm kiếm môn học, bài giảng...',
                           hintStyle: GoogleFonts.inter(
@@ -155,7 +197,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () {},
+                    onTap: store.clearSearchHistory,
                     child: Text(
                       'Xem tất cả ›',
                       style: GoogleFonts.inter(
@@ -174,11 +216,9 @@ class _SearchScreenState extends State<SearchScreen> {
               Wrap(
                 spacing: AppTheme.space8,
                 runSpacing: AppTheme.space8,
-                children: MockData.recentSearches.map((tag) {
+                children: store.recentSearches.map((tag) {
                   return InkWell(
-                    onTap: () {
-                      _searchController.text = tag;
-                    },
+                    onTap: () => _search(tag),
                     borderRadius: BorderRadius.circular(20),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -188,10 +228,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       decoration: BoxDecoration(
                         color: AppColors.cardBackground,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: AppColors.border,
-                          width: 1,
-                        ),
+                        border: Border.all(color: AppColors.border, width: 1),
                       ),
                       child: Text(
                         tag,
@@ -220,7 +257,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () {},
+                    onTap: () => _search(''),
                     child: Text(
                       'Xem tất cả ›',
                       style: GoogleFonts.inter(
@@ -237,56 +274,65 @@ class _SearchScreenState extends State<SearchScreen> {
 
               // Danh sách thẻ đề xuất
               ...MockData.searchRecommendations.map((item) {
-                return Container(
-                  margin: const EdgeInsets.only(bottom: AppTheme.space12),
-                  padding: const EdgeInsets.all(AppTheme.space12),
-                  decoration: BoxDecoration(
-                    color: AppColors.cardBackground,
-                    borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-                    border: Border.all(color: AppColors.border, width: 1),
+                return InkWell(
+                  onTap: () => Navigator.of(context).push(
+                    AppSlideRoute(
+                      page: CourseDetailScreen(
+                        course: CourseCatalog.canonical(item),
+                      ),
+                    ),
                   ),
-                  child: Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: Image.asset(
-                          item.iconImage!,
-                          width: 48,
-                          height: 48,
-                          fit: BoxFit.contain,
+                  child: Container(
+                    margin: const EdgeInsets.only(bottom: AppTheme.space12),
+                    padding: const EdgeInsets.all(AppTheme.space12),
+                    decoration: BoxDecoration(
+                      color: AppColors.cardBackground,
+                      borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                      border: Border.all(color: AppColors.border, width: 1),
+                    ),
+                    child: Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: Image.asset(
+                            item.iconImage!,
+                            width: 48,
+                            height: 48,
+                            fit: BoxFit.contain,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: AppTheme.space12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              item.title,
-                              style: GoogleFonts.inter(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.textPrimary,
+                        const SizedBox(width: AppTheme.space12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                item.title,
+                                style: GoogleFonts.inter(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.textPrimary,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: AppTheme.space4),
-                            Text(
-                              '${item.category} • ${item.credits}',
-                              style: GoogleFonts.inter(
-                                fontSize: 13,
-                                color: AppColors.textSecondary,
+                              const SizedBox(height: AppTheme.space4),
+                              Text(
+                                '${item.category} • ${item.credits}',
+                                style: GoogleFonts.inter(
+                                  fontSize: 13,
+                                  color: AppColors.textSecondary,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      const Icon(
-                        Icons.arrow_forward_ios_rounded,
-                        color: AppColors.primary,
-                        size: 14,
-                      ),
-                      const SizedBox(width: AppTheme.space4),
-                    ],
+                        const Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          color: AppColors.primary,
+                          size: 14,
+                        ),
+                        const SizedBox(width: AppTheme.space4),
+                      ],
+                    ),
                   ),
                 );
               }),
@@ -299,12 +345,7 @@ class _SearchScreenState extends State<SearchScreen> {
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
           color: AppColors.cardBackground,
-          border: Border(
-            top: BorderSide(
-              color: AppColors.border,
-              width: 1,
-            ),
-          ),
+          border: Border(top: BorderSide(color: AppColors.border, width: 1)),
         ),
         child: SafeArea(
           top: false,
@@ -317,49 +358,31 @@ class _SearchScreenState extends State<SearchScreen> {
                   context,
                   label: 'Trang chủ',
                   icon: Icons.home_outlined,
-                  onTap: () {
-                    Navigator.of(context).pushAndRemoveUntil(
-                      PageRouteBuilder(
-                        pageBuilder: (context, animation, secondaryAnimation) =>
-                            const MainNavigationScreen(initialIndex: 0),
-                        transitionDuration: Duration.zero,
-                      ),
-                      (route) => false,
-                    );
-                  },
+                  onTap: () => _openTab(0),
                 ),
                 _buildSearchNavItem(
                   context,
                   label: 'Khám phá',
                   icon: Icons.search_rounded,
-                  onTap: () {
-                    Navigator.of(context).pushAndRemoveUntil(
-                      PageRouteBuilder(
-                        pageBuilder: (context, animation, secondaryAnimation) =>
-                            const MainNavigationScreen(initialIndex: 1),
-                        transitionDuration: Duration.zero,
-                      ),
-                      (route) => false,
-                    );
-                  },
+                  onTap: () => _openTab(1),
                 ),
                 _buildSearchNavItem(
                   context,
                   label: 'Học tập',
                   icon: Icons.article_outlined,
-                  onTap: () {},
+                  onTap: () => _openTab(2),
                 ),
                 _buildSearchNavItem(
                   context,
                   label: 'Yêu thích',
                   icon: Icons.favorite_outline_rounded,
-                  onTap: () {},
+                  onTap: () => _openTab(3),
                 ),
                 _buildSearchNavItem(
                   context,
                   label: 'Cá nhân',
                   icon: Icons.person_outline_rounded,
-                  onTap: () {},
+                  onTap: () => _openTab(4),
                 ),
               ],
             ),
@@ -381,11 +404,7 @@ class _SearchScreenState extends State<SearchScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              color: AppColors.textSecondary,
-              size: 22,
-            ),
+            Icon(icon, color: AppColors.textSecondary, size: 22),
             const SizedBox(height: 4),
             Text(
               label,

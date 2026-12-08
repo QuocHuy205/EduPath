@@ -46,9 +46,9 @@ class _OnboardingWalkthroughScreenState
   ];
 
   void _goToLogin() {
-    Navigator.of(context).pushReplacement(
-      AppSlideRoute(page: const LoginScreen()),
-    );
+    Navigator.of(
+      context,
+    ).pushReplacement(AppSlideRoute(page: const LoginScreen()));
   }
 
   void _nextPage() {
@@ -252,7 +252,6 @@ class _OnboardingWalkthroughScreenState
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const SizedBox(width: 52), // Để cân đối căn giữa các chấm
-
                       // Các chấm chỉ thị trang (Page Indicator Dots)
                       Row(
                         mainAxisSize: MainAxisSize.min,

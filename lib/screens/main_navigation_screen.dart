@@ -3,18 +3,24 @@ import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
-import '../data/mock_data.dart';
+import '../data/app_store.dart';
 import 'home_screen.dart';
 import 'subject_categories_screen.dart';
 import 'search_screen.dart';
+import 'learning_center_screen.dart';
+import 'favorites_screen.dart';
+import 'my_courses_screen.dart';
+import 'notification_list_screen.dart';
+import 'monthly_schedule_screen.dart';
+import 'student_profile_screen.dart';
+import 'account_settings_screen.dart';
+import 'logout_confirmation_screen.dart';
+import 'help_center_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   final int initialIndex;
 
-  const MainNavigationScreen({
-    super.key,
-    this.initialIndex = 0,
-  });
+  const MainNavigationScreen({super.key, this.initialIndex = 0});
 
   @override
   State<MainNavigationScreen> createState() => _MainNavigationScreenState();
@@ -41,7 +47,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       HomeScreen(
         onOpenSearch: () {
           Navigator.of(context).push(
-            AppSlideRoute(page: const SearchScreen()),
+            AppSlideRoute(page: SearchScreen(onSelectTab: _onTabSelected)),
           );
         },
         onOpenCategories: () {
@@ -51,34 +57,18 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         },
       ),
       const SubjectCategoriesScreen(showBackButton: false),
-      const _PlaceholderScreen(
-        title: 'Học tập',
-        subtitle: 'Lộ trình và các bài học đã lưu',
-        icon: Icons.article_outlined,
-      ),
-      const _PlaceholderScreen(
-        title: 'Yêu thích',
-        subtitle: 'Danh sách môn học yêu thích',
-        icon: Icons.favorite_outline_rounded,
-      ),
+      const LearningCenterScreen(showBackButton: false),
+      const FavoritesScreen(showBackButton: false),
       const _ProfileScreen(),
     ];
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: IndexedStack(
-        index: _currentIndex,
-        children: pages,
-      ),
+      body: IndexedStack(index: _currentIndex, children: pages),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
           color: AppColors.cardBackground,
-          border: Border(
-            top: BorderSide(
-              color: AppColors.border,
-              width: 1,
-            ),
-          ),
+          border: Border(top: BorderSide(color: AppColors.border, width: 1)),
         ),
         child: SafeArea(
           top: false,
@@ -87,11 +77,36 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildNavItem(0, 'Trang chủ', Icons.home_rounded, Icons.home_outlined),
-                _buildNavItem(1, 'Khám phá', Icons.search_rounded, Icons.search_rounded),
-                _buildNavItem(2, 'Học tập', Icons.article_rounded, Icons.article_outlined),
-                _buildNavItem(3, 'Yêu thích', Icons.favorite_rounded, Icons.favorite_outline_rounded),
-                _buildNavItem(4, 'Cá nhân', Icons.person_rounded, Icons.person_outline_rounded),
+                _buildNavItem(
+                  0,
+                  'Trang chủ',
+                  Icons.home_rounded,
+                  Icons.home_outlined,
+                ),
+                _buildNavItem(
+                  1,
+                  'Khám phá',
+                  Icons.search_rounded,
+                  Icons.search_rounded,
+                ),
+                _buildNavItem(
+                  2,
+                  'Học tập',
+                  Icons.article_rounded,
+                  Icons.article_outlined,
+                ),
+                _buildNavItem(
+                  3,
+                  'Yêu thích',
+                  Icons.favorite_rounded,
+                  Icons.favorite_outline_rounded,
+                ),
+                _buildNavItem(
+                  4,
+                  'Cá nhân',
+                  Icons.person_rounded,
+                  Icons.person_outline_rounded,
+                ),
               ],
             ),
           ),
@@ -110,68 +125,26 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     final color = isSelected ? AppColors.primary : AppColors.textSecondary;
 
     return Expanded(
-      child: InkWell(
-        onTap: () => _onTabSelected(index),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              isSelected ? activeIcon : inactiveIcon,
-              color: color,
-              size: 22,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                color: color,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _PlaceholderScreen extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final IconData icon;
-
-  const _PlaceholderScreen({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Center(
+      child: Semantics(
+        selected: isSelected,
+        button: true,
+        child: InkWell(
+          onTap: () => _onTabSelected(index),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 64, color: AppColors.primary),
-              const SizedBox(height: AppTheme.space16),
-              Text(
-                title,
-                style: GoogleFonts.inter(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
+              Icon(
+                isSelected ? activeIcon : inactiveIcon,
+                color: color,
+                size: 22,
               ),
-              const SizedBox(height: AppTheme.space8),
+              const SizedBox(height: 4),
               Text(
-                subtitle,
+                label,
                 style: GoogleFonts.inter(
-                  fontSize: 14,
-                  color: AppColors.textSecondary,
+                  fontSize: 11,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                  color: color,
                 ),
               ),
             ],
@@ -187,6 +160,7 @@ class _ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final store = AppStore.watch(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -195,42 +169,163 @@ class _ProfileScreen extends StatelessWidget {
           child: Column(
             children: [
               const SizedBox(height: AppTheme.space16),
-              Container(
-                width: 88,
-                height: 88,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.primaryLight,
-                ),
-                child: ClipOval(
-                  child: Image.asset(
-                    'assets/images/banner_student.png',
-                    fit: BoxFit.cover,
+              InkWell(
+                borderRadius: BorderRadius.circular(50),
+                onTap: () {
+                  Navigator.of(context).push(
+                    AppSlideRoute(
+                      settings: const RouteSettings(
+                        name: StudentProfileScreen.routeName,
+                      ),
+                      page: const StudentProfileScreen(),
+                    ),
+                  );
+                },
+                child: Container(
+                  width: 88,
+                  height: 88,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.primaryLight,
+                  ),
+                  child: ClipOval(
+                    child: Image.asset(
+                      'assets/images/banner_student.png',
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),
               const SizedBox(height: AppTheme.space16),
-              Text(
-                MockData.currentUser.name,
-                style: GoogleFonts.inter(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              const SizedBox(height: AppTheme.space4),
-              Text(
-                MockData.currentUser.email,
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  color: AppColors.textSecondary,
+              InkWell(
+                onTap: () {
+                  Navigator.of(context).push(
+                    AppSlideRoute(
+                      settings: const RouteSettings(
+                        name: StudentProfileScreen.routeName,
+                      ),
+                      page: const StudentProfileScreen(),
+                    ),
+                  );
+                },
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          store.name,
+                          style: GoogleFonts.inter(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(width: AppTheme.space8),
+                        const Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 14,
+                          color: AppColors.textSecondary,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppTheme.space4),
+                    Text(
+                      store.activeEmail ?? AppStore.demoEmail,
+                      style: GoogleFonts.inter(
+                        fontSize: 14,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: AppTheme.space24),
-              _buildProfileOption(Icons.school_outlined, 'Tiến độ học tập'),
-              _buildProfileOption(Icons.notifications_outlined, 'Thông báo'),
-              _buildProfileOption(Icons.settings_outlined, 'Cài đặt tài khoản'),
-              _buildProfileOption(Icons.help_outline_rounded, 'Trợ giúp & Hỗ trợ'),
+              _buildProfileOption(
+                context,
+                Icons.school_outlined,
+                'Tiến độ học tập',
+                onTap: () {
+                  Navigator.of(
+                    context,
+                  ).push(AppSlideRoute(page: const MyCoursesScreen()));
+                },
+              ),
+              _buildProfileOption(
+                context,
+                Icons.calendar_month_outlined,
+                'Lịch học & Thời khóa biểu',
+                onTap: () {
+                  Navigator.of(context).push(
+                    AppSlideRoute(
+                      settings: const RouteSettings(
+                        name: MonthlyScheduleScreen.routeName,
+                      ),
+                      page: const MonthlyScheduleScreen(),
+                    ),
+                  );
+                },
+              ),
+              _buildProfileOption(
+                context,
+                Icons.notifications_outlined,
+                'Thông báo',
+                onTap: () {
+                  Navigator.of(context).push(
+                    AppSlideRoute(
+                      settings: const RouteSettings(
+                        name: NotificationListScreen.routeName,
+                      ),
+                      page: const NotificationListScreen(),
+                    ),
+                  );
+                },
+              ),
+              _buildProfileOption(
+                context,
+                Icons.settings_outlined,
+                'Cài đặt tài khoản',
+                onTap: () {
+                  Navigator.of(context).push(
+                    AppSlideRoute(
+                      settings: const RouteSettings(
+                        name: AccountSettingsScreen.routeName,
+                      ),
+                      page: const AccountSettingsScreen(),
+                    ),
+                  );
+                },
+              ),
+              _buildProfileOption(
+                context,
+                Icons.logout_rounded,
+                'Đăng xuất tài khoản',
+                onTap: () {
+                  Navigator.of(context).push(
+                    AppSlideRoute(
+                      settings: const RouteSettings(
+                        name: LogoutConfirmationScreen.routeName,
+                      ),
+                      page: const LogoutConfirmationScreen(),
+                    ),
+                  );
+                },
+              ),
+              _buildProfileOption(
+                context,
+                Icons.help_outline_rounded,
+                'Trợ giúp & Hỗ trợ',
+                onTap: () {
+                  Navigator.of(context).push(
+                    AppSlideRoute(
+                      settings: const RouteSettings(
+                        name: HelpCenterScreen.routeName,
+                      ),
+                      page: const HelpCenterScreen(),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),
@@ -238,38 +333,52 @@ class _ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProfileOption(IconData icon, String title) {
+  Widget _buildProfileOption(
+    BuildContext context,
+    IconData icon,
+    String title, {
+    VoidCallback? onTap,
+  }) {
     return Container(
       margin: const EdgeInsets.only(bottom: AppTheme.space12),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppTheme.space16,
-        vertical: AppTheme.space12,
-      ),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
         borderRadius: BorderRadius.circular(AppTheme.radiusCard),
         border: Border.all(color: AppColors.border, width: 1),
       ),
-      child: Row(
-        children: [
-          Icon(icon, color: AppColors.primary, size: 22),
-          const SizedBox(width: AppTheme.space16),
-          Expanded(
-            child: Text(
-              title,
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: AppColors.textPrimary,
-              ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppTheme.space16,
+              vertical: AppTheme.space12,
+            ),
+            child: Row(
+              children: [
+                Icon(icon, color: AppColors.primary, size: 22),
+                const SizedBox(width: AppTheme.space16),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ),
+                const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: AppColors.textSecondary,
+                  size: 14,
+                ),
+              ],
             ),
           ),
-          const Icon(
-            Icons.arrow_forward_ios_rounded,
-            color: AppColors.textSecondary,
-            size: 14,
-          ),
-        ],
+        ),
       ),
     );
   }

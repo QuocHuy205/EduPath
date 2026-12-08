@@ -3,9 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/widgets.dart';
+import '../data/course_catalog.dart';
 
 class SearchFilterScreen extends StatefulWidget {
-  const SearchFilterScreen({super.key});
+  const SearchFilterScreen({super.key, this.initial = const SearchFilters()});
+
+  final SearchFilters initial;
 
   @override
   State<SearchFilterScreen> createState() => _SearchFilterScreenState();
@@ -13,23 +16,28 @@ class SearchFilterScreen extends StatefulWidget {
 
 class _SearchFilterScreenState extends State<SearchFilterScreen> {
   // Loại nội dung: 0: Tất cả, 1: Môn học, 2: Bài học
-  int _contentType = 0;
-  final List<String> _contentTypes = ['Tất cả', 'Môn học', 'Bài học'];
+  late int _contentType = widget.initial.type == null
+      ? 0
+      : widget.initial.type!.index + 1;
+  final List<String> _contentTypes = [
+    'Tất cả',
+    'Môn học',
+    'Bài học',
+    'Tài liệu',
+  ];
 
   // Danh mục checkboxes
-  final Map<String, bool> _categories = {
-    'Môn đại cương': true,
-    'Ngoại ngữ': false,
-    'Kỹ năng': false,
-    'Tài liệu': false,
+  late final Map<String, bool> _categories = {
+    for (final name in ['Môn đại cương', 'Ngoại ngữ', 'Kỹ năng', 'Tài liệu'])
+      name: widget.initial.categories.contains(name),
   };
 
   // Sắp xếp theo: 0: Tất cả, 1: Mới nhất, 2: Phổ biến
-  int _sortBy = 0;
+  late int _sortBy = widget.initial.sort;
   final List<String> _sortOptions = ['Tất cả', 'Mới nhất', 'Phổ biến'];
 
   // Trình độ: 0: Tất cả, 1: Cơ bản, 2: Nâng cao
-  int _level = 0;
+  late int _level = widget.initial.level;
   final List<String> _levels = ['Tất cả', 'Cơ bản', 'Nâng cao'];
 
   void _resetFilter() {
@@ -37,7 +45,7 @@ class _SearchFilterScreenState extends State<SearchFilterScreen> {
       _contentType = 0;
       _sortBy = 0;
       _level = 0;
-      _categories.updateAll((key, value) => key == 'Môn đại cương');
+      _categories.updateAll((key, value) => false);
     });
   }
 
@@ -182,11 +190,14 @@ class _SearchFilterScreenState extends State<SearchFilterScreen> {
                         ..._categories.keys.map((catName) {
                           final isChecked = _categories[catName]!;
                           return Container(
-                            margin: const EdgeInsets.only(bottom: AppTheme.space8),
+                            margin: const EdgeInsets.only(
+                              bottom: AppTheme.space8,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.cardBackground,
-                              borderRadius:
-                                  BorderRadius.circular(AppTheme.radiusInput),
+                              borderRadius: BorderRadius.circular(
+                                AppTheme.radiusInput,
+                              ),
                               border: Border.all(
                                 color: AppColors.border,
                                 width: 1,
@@ -200,8 +211,9 @@ class _SearchFilterScreenState extends State<SearchFilterScreen> {
                                     _categories[catName] = !isChecked;
                                   });
                                 },
-                                borderRadius:
-                                    BorderRadius.circular(AppTheme.radiusInput),
+                                borderRadius: BorderRadius.circular(
+                                  AppTheme.radiusInput,
+                                ),
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: AppTheme.space16,
@@ -222,7 +234,8 @@ class _SearchFilterScreenState extends State<SearchFilterScreen> {
                                       Icon(
                                         isChecked
                                             ? Icons.check_box_rounded
-                                            : Icons.check_box_outline_blank_rounded,
+                                            : Icons
+                                                  .check_box_outline_blank_rounded,
                                         color: isChecked
                                             ? AppColors.textSecondary
                                             : AppColors.primary,
@@ -301,7 +314,19 @@ class _SearchFilterScreenState extends State<SearchFilterScreen> {
                     height: 52,
                     borderRadius: 12,
                     onPressed: () {
-                      Navigator.of(context).pop();
+                      Navigator.of(context).pop(
+                        SearchFilters(
+                          type: _contentType == 0
+                              ? null
+                              : StudyContent.values[_contentType - 1],
+                          categories: _categories.entries
+                              .where((e) => e.value)
+                              .map((e) => e.key)
+                              .toSet(),
+                          sort: _sortBy,
+                          level: _level,
+                        ),
+                      );
                     },
                   ),
                 ),
@@ -327,10 +352,7 @@ class _SearchFilterScreenState extends State<SearchFilterScreen> {
             onTap: () => onSelected(index),
             borderRadius: BorderRadius.circular(20),
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 18,
-                vertical: 8,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
               decoration: BoxDecoration(
                 color: isSelected
                     ? AppColors.primary
