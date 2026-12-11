@@ -53,4 +53,9 @@ class AppColors {
   static const Color warningLight = Color(0xFFFEF3C7);
   static const Color errorLight = Color(0xFFFEE2E2);
   static const Color infoLight = Color(0xFFEFF6FF);
+
+  // Biến thể dùng trong Trang chủ v3 và thanh điều hướng.
+  static const Color canvasSoft = Color(0xFFF7FBF8);
+  static const Color borderSoft = Color(0xFFDFEAE3);
+  static const Color labelMuted = Color(0xFF607168);
 }

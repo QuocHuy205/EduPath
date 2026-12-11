@@ -5,16 +5,13 @@ import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
 import '../data/mock_data.dart';
 import 'search_filter_screen.dart';
-import 'main_navigation_screen.dart';
+import '../widgets/app_bottom_navigation.dart';
 import 'search_result_screen.dart';
 
 class SearchScreen extends StatefulWidget {
   final bool showBackButton;
 
-  const SearchScreen({
-    super.key,
-    this.showBackButton = true,
-  });
+  const SearchScreen({super.key, this.showBackButton = true});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -24,9 +21,15 @@ class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
 
   void _openFilter() {
-    Navigator.of(context).push(
-      AppSlideRoute(page: const SearchFilterScreen()),
-    );
+    Navigator.of(context).push(AppSlideRoute(page: const SearchFilterScreen()));
+  }
+
+  void _openResults(String value) {
+    final query = value.trim();
+    if (query.isEmpty) return;
+    Navigator.of(
+      context,
+    ).push(AppSlideRoute(page: SearchResultScreen(initialQuery: query)));
   }
 
   @override
@@ -113,6 +116,8 @@ class _SearchScreenState extends State<SearchScreen> {
                     Expanded(
                       child: TextField(
                         controller: _searchController,
+                        textInputAction: TextInputAction.search,
+                        onSubmitted: _openResults,
                         decoration: InputDecoration(
                           hintText: 'Tìm kiếm môn học, bài giảng...',
                           hintStyle: GoogleFonts.inter(
@@ -129,10 +134,11 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
                     IconButton(
                       onPressed: _openFilter,
-                      icon: const Icon(
-                        Icons.filter_alt_rounded,
-                        color: AppColors.textPrimary,
-                        size: 22,
+                      tooltip: 'Bộ lọc tìm kiếm',
+                      icon: Image.asset(
+                        'assets/icons/ic_filter.png',
+                        width: 20,
+                        height: 20,
                       ),
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
@@ -193,10 +199,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       decoration: BoxDecoration(
                         color: AppColors.cardBackground,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: AppColors.border,
-                          width: 1,
-                        ),
+                        border: Border.all(color: AppColors.border, width: 1),
                       ),
                       child: Text(
                         tag,
@@ -301,107 +304,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: AppColors.cardBackground,
-          border: Border(
-            top: BorderSide(
-              color: AppColors.border,
-              width: 1,
-            ),
-          ),
-        ),
-        child: SafeArea(
-          top: false,
-          child: SizedBox(
-            height: 64,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildSearchNavItem(
-                  context,
-                  label: 'Trang chủ',
-                  icon: Icons.home_outlined,
-                  onTap: () {
-                    Navigator.of(context).pushAndRemoveUntil(
-                      PageRouteBuilder(
-                        pageBuilder: (context, animation, secondaryAnimation) =>
-                            const MainNavigationScreen(initialIndex: 0),
-                        transitionDuration: Duration.zero,
-                      ),
-                      (route) => false,
-                    );
-                  },
-                ),
-                _buildSearchNavItem(
-                  context,
-                  label: 'Khám phá',
-                  icon: Icons.search_rounded,
-                  onTap: () {
-                    Navigator.of(context).pushAndRemoveUntil(
-                      PageRouteBuilder(
-                        pageBuilder: (context, animation, secondaryAnimation) =>
-                            const MainNavigationScreen(initialIndex: 1),
-                        transitionDuration: Duration.zero,
-                      ),
-                      (route) => false,
-                    );
-                  },
-                ),
-                _buildSearchNavItem(
-                  context,
-                  label: 'Học tập',
-                  icon: Icons.article_outlined,
-                  onTap: () {},
-                ),
-                _buildSearchNavItem(
-                  context,
-                  label: 'Yêu thích',
-                  icon: Icons.favorite_outline_rounded,
-                  onTap: () {},
-                ),
-                _buildSearchNavItem(
-                  context,
-                  label: 'Cá nhân',
-                  icon: Icons.person_outline_rounded,
-                  onTap: () {},
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSearchNavItem(
-    BuildContext context, {
-    required String label,
-    required IconData icon,
-    required VoidCallback onTap,
-  }) {
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              color: AppColors.textSecondary,
-              size: 22,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ),
-      ),
+      bottomNavigationBar: const AppBottomNavigation(),
     );
   }
 }

@@ -11,10 +11,7 @@ import 'course_detail_screen.dart';
 class FavoritesScreen extends StatefulWidget {
   final bool showBackButton;
 
-  const FavoritesScreen({
-    super.key,
-    this.showBackButton = true,
-  });
+  const FavoritesScreen({super.key, this.showBackButton = true});
 
   @override
   State<FavoritesScreen> createState() => _FavoritesScreenState();
@@ -44,16 +41,16 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   if (widget.showBackButton)
                     IconButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+                      icon: const Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        size: 20,
+                      ),
                       color: AppColors.textPrimary,
                     )
                   else
                     const SizedBox(width: AppTheme.space12),
                   Expanded(
-                    child: Text(
-                      'Nội dung yêu thích',
-                      style: AppTheme.h2,
-                    ),
+                    child: Text('Nội dung yêu thích', style: AppTheme.h2),
                   ),
                   Image.asset(
                     'assets/images/logo.png',
@@ -69,7 +66,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             // Tab row
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
-              child: Row(
+              child: Wrap(
+                runSpacing: AppTheme.space8,
                 children: _tabs.asMap().entries.map((entry) {
                   final isSelected = _selectedTab == entry.key;
                   return Padding(
@@ -118,7 +116,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   horizontal: AppTheme.space16,
                 ),
                 itemCount: MockData.favoriteCourses.length,
-                separatorBuilder: (_, _) => const SizedBox(height: AppTheme.space12),
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: AppTheme.space12),
                 itemBuilder: (context, index) {
                   final course = MockData.favoriteCourses[index];
                   return _buildFavoriteCourseCard(context, course);
@@ -134,9 +133,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Widget _buildFavoriteCourseCard(BuildContext context, CourseModel course) {
     return GestureDetector(
       onTap: () {
-        Navigator.of(context).push(
-          AppSlideRoute(page: CourseDetailScreen(course: course)),
-        );
+        Navigator.of(
+          context,
+        ).push(AppSlideRoute(page: CourseDetailScreen(course: course)));
       },
       child: Container(
         padding: const EdgeInsets.all(AppTheme.space16),

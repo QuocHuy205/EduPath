@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/app_route.dart';
 import '../widgets/widgets.dart';
 import 'main_navigation_screen.dart';
 
@@ -23,10 +22,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _agreeTerms = true;
 
   void _register() {
-    Navigator.of(context).pushAndRemoveUntil(
-      AppSlideRoute(page: const MainNavigationScreen()),
-      (route) => false,
-    );
+    MainNavigationScreen.open(context);
   }
 
   @override
@@ -317,10 +313,7 @@ class _SocialButton extends StatelessWidget {
   final String iconPath;
   final VoidCallback onTap;
 
-  const _SocialButton({
-    required this.iconPath,
-    required this.onTap,
-  });
+  const _SocialButton({required this.iconPath, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

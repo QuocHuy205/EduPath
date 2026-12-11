@@ -16,7 +16,7 @@ class UserModel {
 }
 
 class ChapterModel {
-  final String number;
+  final int number;
   final String title;
   final int lessonCount;
 
@@ -93,18 +93,6 @@ class CategoryModel {
   });
 }
 
-class ChapterModel {
-  final int number;
-  final String title;
-  final int lessonCount;
-
-  const ChapterModel({
-    required this.number,
-    required this.title,
-    required this.lessonCount,
-  });
-}
-
 class AssignmentModel {
   final String id;
   final String title;
@@ -164,38 +152,30 @@ class MockData {
     iconImage: 'assets/images/ic_search_math.png',
     badgeText: 'TOÁN CAO CẤP',
     rating: 4.8,
-    studentsCount: '1.2k học viên',
+    studentsCount: '8.2K học viên',
     duration: '45 giờ',
     lessonsCount: 48,
     testsCount: 8,
     documentsCount: 20,
     description:
-        'Môn học cung cấp kiến thức nền tảng về giải tích và đại số tuyến tính cho sinh viên các ngành kỹ thuật, kinh tế và công nghệ thông tin. Giúp rèn luyện tư duy logic và kỹ năng giải quyết bài toán thực tế.',
+        'Trang bị kiến thức nền tảng về giới hạn, đạo hàm, tích phân và đại số tuyến tính; hỗ trợ học tập các ngành kỹ thuật, kinh tế và công nghệ.',
     learningOutcomes: [
-      'Nắm vững các khái niệm giải tích cơ bản',
-      'Giải bài toán ma trận - hệ phương trình',
-      'Ứng dụng toán học trong kinh tế và kỹ thuật',
+      'Nắm vững các kiến thức giải tích cơ bản',
+      'Giải bài toán ma trận và hệ phương trình',
+      'Luyện tập theo dạng đề thi đại học',
     ],
     chapters: [
       ChapterModel(
-        number: '01',
+        number: 1,
         title: 'Giới hạn và tính liên tục',
-        lessonCount: 12,
-      ),
-      ChapterModel(
-        number: '02',
-        title: 'Đạo hàm và vi phân',
         lessonCount: 10,
       ),
+      ChapterModel(number: 2, title: 'Đạo hàm và ứng dụng', lessonCount: 12),
+      ChapterModel(number: 3, title: 'Tích phân và ứng dụng', lessonCount: 14),
       ChapterModel(
-        number: '03',
-        title: 'Tích phân và ứng dụng',
-        lessonCount: 15,
-      ),
-      ChapterModel(
-        number: '04',
+        number: 4,
         title: 'Ma trận và đại số tuyến tính',
-        lessonCount: 11,
+        lessonCount: 12,
       ),
     ],
     examPrepTitle: 'Đề thi mẫu & câu hỏi ôn tập',
@@ -206,7 +186,7 @@ class MockData {
     id: 'course_2',
     title: 'Tiếng Anh cơ bản',
     subtitle: 'Ngữ pháp & Giao tiếp nền tảng',
-    progress: 0.40,
+    progress: 0.35,
     category: 'Ngoại ngữ',
     credits: '3 tín chỉ',
     coverImage: 'assets/images/course_english.png',
@@ -227,22 +207,22 @@ class MockData {
     ],
     chapters: [
       ChapterModel(
-        number: '01',
+        number: 1,
         title: 'Phát âm chuẩn IPA & Ngữ điệu',
         lessonCount: 8,
       ),
       ChapterModel(
-        number: '02',
+        number: 2,
         title: 'Ngữ pháp cốt lõi và các thì căn bản',
         lessonCount: 12,
       ),
       ChapterModel(
-        number: '03',
+        number: 3,
         title: 'Từ vựng chủ đề học thuật',
         lessonCount: 8,
       ),
       ChapterModel(
-        number: '04',
+        number: 4,
         title: 'Luyện nghe & phản xạ giao tiếp',
         lessonCount: 4,
       ),
@@ -276,22 +256,22 @@ class MockData {
     ],
     chapters: [
       ChapterModel(
-        number: '01',
+        number: 1,
         title: 'Nguồn gốc và bản chất của Nhà nước',
         lessonCount: 6,
       ),
       ChapterModel(
-        number: '02',
+        number: 2,
         title: 'Quy phạm pháp luật và quan hệ pháp luật',
         lessonCount: 8,
       ),
       ChapterModel(
-        number: '03',
+        number: 3,
         title: 'Vi phạm pháp luật và trách nhiệm pháp lý',
         lessonCount: 6,
       ),
       ChapterModel(
-        number: '04',
+        number: 4,
         title: 'Các ngành luật chủ yếu trong hệ thống',
         lessonCount: 4,
       ),
@@ -325,22 +305,22 @@ class MockData {
     ],
     chapters: [
       ChapterModel(
-        number: '01',
+        number: 1,
         title: 'Tổng quan và mô hình kinh tế vi mô',
         lessonCount: 8,
       ),
       ChapterModel(
-        number: '02',
+        number: 2,
         title: 'Cơ chế cung - cầu và giá cả thị trường',
         lessonCount: 12,
       ),
       ChapterModel(
-        number: '03',
+        number: 3,
         title: 'Lý thuyết hành vi người tiêu dùng',
         lessonCount: 10,
       ),
       ChapterModel(
-        number: '04',
+        number: 4,
         title: 'Lý thuyết sản xuất và chi phí',
         lessonCount: 10,
       ),
@@ -373,58 +353,6 @@ class MockData {
     'Tiếng Anh',
     'Lập trình',
     'Kinh tế vi mô',
-  ];
-
-  // Danh sách môn học cho màn hình "Kết quả tìm kiếm" (Screen 5)
-  static const List<CourseModel> searchResults = [
-    CourseModel(
-      id: 'sr_1',
-      title: 'Toán cao cấp',
-      subtitle: 'Đại số tuyến tính • 12 bài học',
-      category: 'Đại cương',
-      credits: '3 tín chỉ',
-      iconImage: 'assets/images/ic_search_math.png',
-      badgeText: 'TOÁN CAO CẤP',
-      rating: 4.8,
-      duration: '45 giờ',
-      lessonsCount: 48,
-    ),
-    CourseModel(
-      id: 'sr_2',
-      title: 'Toán cao cấp',
-      subtitle: 'Giải tích • 15 bài học',
-      category: 'Đại cương',
-      credits: '3 tín chỉ',
-      iconImage: 'assets/images/ic_search_math.png',
-      badgeText: 'TOÁN CAO CẤP',
-      rating: 4.8,
-      duration: '45 giờ',
-      lessonsCount: 48,
-    ),
-    CourseModel(
-      id: 'sr_3',
-      title: 'Giải tích',
-      subtitle: 'Đại số • 10 bài học',
-      category: 'Đại cương',
-      credits: '3 tín chỉ',
-      iconImage: 'assets/images/ic_search_math.png',
-      badgeText: 'GIẢI TÍCH',
-      rating: 4.7,
-      duration: '38 giờ',
-      lessonsCount: 30,
-    ),
-    CourseModel(
-      id: 'sr_4',
-      title: 'Xác suất thống kê',
-      subtitle: 'Đại số • 14 bài học',
-      category: 'Đại cương',
-      credits: '3 tín chỉ',
-      iconImage: 'assets/images/ic_search_math.png',
-      badgeText: 'XÁC SUẤT THỐNG KÊ',
-      rating: 4.6,
-      duration: '40 giờ',
-      lessonsCount: 35,
-    ),
   ];
 
   // Danh sách môn học cho màn hình "Môn học của tôi" (Screen 7)
@@ -531,45 +459,50 @@ class MockData {
     ),
   ];
 
-  // --- Màn 15: Kết quả tìm kiếm ---
+  // Các kết quả mẫu cho truy vấn Toán cao cấp (Figma 15).
   static const List<CourseModel> searchResults = [
+    mathCourse,
     CourseModel(
-      id: 'sr_1',
-      title: 'Toán cao cấp',
-      category: 'Đại cương',
-      credits: '3 tín chỉ',
-      iconImage: 'assets/images/cat_math.png',
-    ),
-    CourseModel(
-      id: 'sr_2',
+      id: 'discrete_math',
       title: 'Toán rời rạc',
+      subtitle: 'Logic, tập hợp và đồ thị',
       category: 'Đại cương',
-      credits: '3 tín chỉ',
-      iconImage: 'assets/images/cat_math.png',
+      iconImage: 'assets/images/ic_search_math.png',
     ),
     CourseModel(
-      id: 'sr_3',
+      id: 'calculus',
       title: 'Giải tích',
+      subtitle: 'Đại số • 10 bài học',
       category: 'Đại cương',
-      credits: '3 tín chỉ',
-      iconImage: 'assets/images/cat_math.png',
+      iconImage: 'assets/images/ic_search_math.png',
+      rating: 4.7,
+      duration: '38 giờ',
+      lessonsCount: 30,
     ),
     CourseModel(
-      id: 'sr_4',
+      id: 'statistics',
       title: 'Xác suất thống kê',
+      subtitle: 'Đại số • 14 bài học',
       category: 'Đại cương',
       credits: '2 tín chỉ',
-      iconImage: 'assets/images/cat_math.png',
+      iconImage: 'assets/images/ic_search_math.png',
+      rating: 4.6,
+      duration: '40 giờ',
+      lessonsCount: 35,
     ),
   ];
 
-  // --- Màn 16: Chi tiết môn học ---
-  static const List<ChapterModel> courseChapters = [
-    ChapterModel(number: 1, title: 'Giới hạn và tính liên tục', lessonCount: 10),
-    ChapterModel(number: 2, title: 'Đạo hàm và ứng dụng', lessonCount: 12),
-    ChapterModel(number: 3, title: 'Tích phân và ứng dụng', lessonCount: 14),
-    ChapterModel(number: 4, title: 'Ma trận và đại số tuyến tính', lessonCount: 12),
-  ];
+  static List<CourseModel> searchCourses(String query) {
+    final keyword = query.trim().toLowerCase();
+    if (keyword == 'toán cao cấp') return searchResults;
+
+    const catalog = [...searchResults, englishCourse, econCourse, lawCourse];
+    return catalog.where((course) {
+      return '${course.title} ${course.subtitle} ${course.category}'
+          .toLowerCase()
+          .contains(keyword);
+    }).toList();
+  }
 
   // --- Màn 17: Môn học của tôi ---
   static const List<CourseModel> myCoursesInProgress = [
@@ -669,6 +602,15 @@ class MockData {
   ];
 
   // --- Màn 27: Tài liệu của tôi ---
+  static const studyOutline = DocumentModel(
+    id: 'doc_5',
+    fileName: 'Đề cương ôn tập.pdf',
+    courseName: 'Tài liệu chung',
+    fileSize: '2.0 MB',
+    fileType: 'pdf',
+    iconColor: Color(0xFFD92D20),
+  );
+
   static const List<DocumentModel> myDocuments = [
     DocumentModel(
       id: 'doc_1',
@@ -702,13 +644,6 @@ class MockData {
       fileType: 'pptx',
       iconColor: Color(0xFFB45309),
     ),
-    DocumentModel(
-      id: 'doc_5',
-      fileName: 'Đề cương ôn tập.pdf',
-      courseName: 'Tài liệu chung',
-      fileSize: '2.0 MB',
-      fileType: 'pdf',
-      iconColor: Color(0xFFD92D20),
-    ),
+    studyOutline,
   ];
 }

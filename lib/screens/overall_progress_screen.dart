@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
-import 'main_navigation_screen.dart';
+import '../widgets/app_bottom_navigation.dart';
 import 'subject_progress_screen.dart';
 
 /// Màn 61 – Tiến độ tổng quan
@@ -15,6 +15,7 @@ class OverallProgressScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const AppBottomNavigation(),
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
@@ -71,7 +72,9 @@ class OverallProgressScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(AppTheme.space16),
                       decoration: BoxDecoration(
                         color: AppColors.primaryLight,
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                         border: Border.all(
                           color: const Color(0xFFC6E7D2),
                           width: 1,
@@ -149,7 +152,9 @@ class OverallProgressScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: [
                                 BoxShadow(
-                                  color: AppColors.primary.withValues(alpha: 0.2),
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.2,
+                                  ),
                                   blurRadius: 8,
                                   offset: const Offset(0, 4),
                                 ),
@@ -157,7 +162,8 @@ class OverallProgressScreen extends StatelessWidget {
                             ),
                             child: const Center(
                               child: Icon(
-                                Icons.bar_chart_rounded, // TODO: thay icon Figma
+                                Icons
+                                    .bar_chart_rounded, // TODO: thay icon Figma
                                 color: AppColors.textWhite,
                                 size: 30,
                               ),
@@ -291,7 +297,6 @@ class OverallProgressScreen extends StatelessWidget {
             ),
 
             // Fixed Bottom Navigation Bar (Tab 2 Active)
-            _buildBottomNav(context),
           ],
         ),
       ),
@@ -384,110 +389,6 @@ class OverallProgressScreen extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBottomNav(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.cardBackground,
-        border: Border(
-          top: BorderSide(
-            color: AppColors.border,
-            width: 1,
-          ),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 64,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildNavItem(
-                context,
-                index: 0,
-                label: 'Trang chủ',
-                icon: Icons.home_outlined,
-                isActive: false,
-              ),
-              _buildNavItem(
-                context,
-                index: 1,
-                label: 'Khám phá',
-                icon: Icons.search_rounded,
-                isActive: false,
-              ),
-              _buildNavItem(
-                context,
-                index: 2,
-                label: 'Học tập',
-                icon: Icons.article_rounded,
-                isActive: true,
-              ),
-              _buildNavItem(
-                context,
-                index: 3,
-                label: 'Yêu thích',
-                icon: Icons.favorite_outline_rounded,
-                isActive: false,
-              ),
-              _buildNavItem(
-                context,
-                index: 4,
-                label: 'Cá nhân',
-                icon: Icons.person_outline_rounded,
-                isActive: false,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNavItem(
-    BuildContext context, {
-    required int index,
-    required String label,
-    required IconData icon,
-    required bool isActive,
-  }) {
-    final color = isActive ? AppColors.primary : AppColors.textSecondary;
-
-    return Expanded(
-      child: InkWell(
-        onTap: () {
-          Navigator.of(context).pushAndRemoveUntil(
-            PageRouteBuilder(
-              pageBuilder: (context, animation, secondaryAnimation) =>
-                  MainNavigationScreen(initialIndex: index),
-              transitionDuration: Duration.zero,
-            ),
-            (route) => false,
-          );
-        },
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              color: color,
-              size: 22,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
-                color: color,
-              ),
-            ),
-          ],
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../navigation/app_tab_scope.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -62,22 +63,41 @@ class DevMenuScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = <_DevMenuItem>[
       _DevMenuItem('01 – Onboarding', () => const OnboardingScreen()),
-      _DevMenuItem('02 – Walkthrough', () => const OnboardingWalkthroughScreen()),
+      _DevMenuItem(
+        '02 – Walkthrough',
+        () => const OnboardingWalkthroughScreen(),
+      ),
       _DevMenuItem('03 – Đăng nhập', () => const LoginScreen()),
       _DevMenuItem('04 – Đăng ký', () => const RegisterScreen()),
-      _DevMenuItem('05 – Main Navigation', () => const MainNavigationScreen()),
+      _DevMenuItem(
+        'Thanh điều hướng chính',
+        () => const MainNavigationScreen(),
+        routeName: AppTabScope.routeName,
+      ),
       _DevMenuItem('11 – Trang chủ (Home)', () => const HomeScreen()),
       _DevMenuItem('12 – Tìm kiếm', () => const SearchScreen()),
       _DevMenuItem('13 – Lọc tìm kiếm', () => const SearchFilterScreen()),
-      _DevMenuItem('14 – Danh mục môn học', () => const SubjectCategoriesScreen()),
+      _DevMenuItem(
+        '14 – Danh mục môn học',
+        () => const SubjectCategoriesScreen(),
+      ),
       _DevMenuItem('15 – Kết quả tìm kiếm', () => const SearchResultScreen()),
-      _DevMenuItem('16 – Chi tiết môn học', () => CourseDetailScreen(course: MockData.searchResults[0])),
+      _DevMenuItem(
+        '16 – Chi tiết môn học',
+        () => CourseDetailScreen(course: MockData.searchResults[0]),
+      ),
       _DevMenuItem('17 – Môn học của tôi', () => const MyCoursesScreen()),
       _DevMenuItem('19 – Nội dung yêu thích', () => const FavoritesScreen()),
-      _DevMenuItem('21 – Trung tâm học tập', () => const LearningCenterScreen()),
+      _DevMenuItem(
+        '21 – Trung tâm học tập',
+        () => const LearningCenterScreen(),
+      ),
       _DevMenuItem('26 – Bài tập của tôi', () => const MyAssignmentsScreen()),
       _DevMenuItem('27 – Tài liệu của tôi', () => const MyDocumentsScreen()),
-      _DevMenuItem('31 – Tổng quan khóa học', () => const CourseOverviewScreen()),
+      _DevMenuItem(
+        '31 – Tổng quan khóa học',
+        () => const CourseOverviewScreen(),
+      ),
       _DevMenuItem('32 – Nội dung khóa học', () => const CourseContentScreen()),
       _DevMenuItem('33 – Bài giảng video', () => const LectureVideoScreen()),
       _DevMenuItem('34 – Bài tập chương 1 (Quiz)', () => const QuizScreen()),
@@ -87,19 +107,43 @@ class DevMenuScreen extends StatelessWidget {
         () => const PracticeListScreen(),
         routeName: PracticeListScreen.routeName,
       ),
-      _DevMenuItem('44 – Thiết lập luyện tập', () => const PracticeSetupScreen()),
-      _DevMenuItem('45 – Màn hình câu hỏi (Luyện tập)', () => const PracticeQuestionScreen()),
-      _DevMenuItem('46 – Phản hồi sau khi chọn đáp án', () => const PracticeFeedbackScreen()),
-      _DevMenuItem('47 – Giải thích đáp án', () => const PracticeExplanationScreen()),
-      _DevMenuItem('48 – Kết quả luyện tập', () => const PracticeResultScreen()),
-      _DevMenuItem('49 – Xem lại câu sai', () => const ReviewWrongAnswersScreen()),
-      _DevMenuItem('51 – Danh sách đề thi thử', () => const MockExamListScreen()),
+      _DevMenuItem(
+        '44 – Thiết lập luyện tập',
+        () => const PracticeSetupScreen(),
+      ),
+      _DevMenuItem(
+        '45 – Màn hình câu hỏi (Luyện tập)',
+        () => const PracticeQuestionScreen(),
+      ),
+      _DevMenuItem(
+        '46 – Phản hồi sau khi chọn đáp án',
+        () => const PracticeFeedbackScreen(),
+      ),
+      _DevMenuItem(
+        '47 – Giải thích đáp án',
+        () => const PracticeExplanationScreen(),
+      ),
+      _DevMenuItem(
+        '48 – Kết quả luyện tập',
+        () => const PracticeResultScreen(),
+      ),
+      _DevMenuItem(
+        '49 – Xem lại câu sai',
+        () => const ReviewWrongAnswersScreen(),
+      ),
+      _DevMenuItem(
+        '51 – Danh sách đề thi thử',
+        () => const MockExamListScreen(),
+      ),
       _DevMenuItem(
         '52 – Chi tiết đề thi',
         () => const ExamDetailScreen(),
         routeName: ExamDetailScreen.routeName,
       ),
-      _DevMenuItem('53 – Hướng dẫn làm bài', () => const ExamInstructionsScreen()),
+      _DevMenuItem(
+        '53 – Hướng dẫn làm bài',
+        () => const ExamInstructionsScreen(),
+      ),
       _DevMenuItem('54 – Phòng thi', () => const ExamRoomScreen()),
       _DevMenuItem('55 – Nộp bài thi', () => const SubmitExamScreen()),
       _DevMenuItem('56 – Kết quả bài thi thử', () => const ExamResultScreen()),

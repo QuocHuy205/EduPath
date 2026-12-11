@@ -4,6 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
 import '../data/mock_data.dart';
+import '../widgets/app_bottom_navigation.dart';
 import '../widgets/image_slot.dart';
 import 'course_detail_screen.dart';
 import 'overall_progress_screen.dart';
@@ -25,6 +26,7 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const AppBottomNavigation(),
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
@@ -42,14 +44,14 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
                   children: [
                     IconButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+                      icon: const Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        size: 20,
+                      ),
                       color: AppColors.textPrimary,
                     ),
                     Expanded(
-                      child: Text(
-                        'Môn học của tôi',
-                        style: AppTheme.h2,
-                      ),
+                      child: Text('Môn học của tôi', style: AppTheme.h2),
                     ),
                     Image.asset(
                       'assets/images/logo.png',
@@ -64,7 +66,9 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
 
               // Tab row
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 child: Row(
                   children: _tabs.asMap().entries.map((entry) {
                     final isSelected = _selectedTab == entry.key;
@@ -122,7 +126,9 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
 
               // Study plan card
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 child: Container(
                   padding: const EdgeInsets.all(AppTheme.space16),
                   decoration: BoxDecoration(
@@ -213,12 +219,16 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
 
               // Progress overview
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 child: Text('Tổng quan tiến độ', style: AppTheme.h3),
               ),
               const SizedBox(height: AppTheme.space12),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 child: Material(
                   color: AppColors.cardBackground,
                   borderRadius: BorderRadius.circular(AppTheme.radiusCard),
@@ -237,7 +247,9 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(AppTheme.space16),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                         border: Border.all(color: AppColors.border, width: 1),
                       ),
                       child: Column(
@@ -279,7 +291,9 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
                               value: 0.45,
                               minHeight: 8,
                               backgroundColor: AppColors.border,
-                              valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                AppColors.primary,
+                              ),
                             ),
                           ),
                         ],
@@ -300,9 +314,9 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
   Widget _buildCourseProgressCard(BuildContext context, CourseModel course) {
     return GestureDetector(
       onTap: () {
-        Navigator.of(context).push(
-          AppSlideRoute(page: CourseDetailScreen(course: course)),
-        );
+        Navigator.of(
+          context,
+        ).push(AppSlideRoute(page: CourseDetailScreen(course: course)));
       },
       child: Container(
         padding: const EdgeInsets.all(AppTheme.space16),

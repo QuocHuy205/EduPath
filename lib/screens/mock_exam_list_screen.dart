@@ -36,7 +36,10 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20), // TODO: thay icon Figma
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 20,
+                    ), // TODO: thay icon Figma
                     color: AppColors.textPrimary,
                   ),
                   Expanded(
@@ -65,7 +68,9 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
               padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
               child: Container(
                 height: 48,
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.cardBackground,
                   borderRadius: BorderRadius.circular(AppTheme.radiusInput),
@@ -98,7 +103,8 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
             // Filter Tabs
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
-              child: Row(
+              child: Wrap(
+                runSpacing: AppTheme.space8,
                 children: _filters.asMap().entries.map((entry) {
                   final isSelected = _selectedFilter == entry.key;
                   return Padding(
@@ -140,7 +146,9 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
             // Scrollable Content
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -174,7 +182,8 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                         Expanded(
                           child: _buildSubjectCard(
                             context,
-                            icon: Icons.calculate_outlined, // TODO: thay icon Figma
+                            icon: Icons
+                                .calculate_outlined, // TODO: thay icon Figma
                             iconBg: const Color(0xFFFEF0D6),
                             iconColor: const Color(0xFFB45309),
                             title: 'Toán cao\ncấp',
@@ -182,7 +191,9 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                             onTap: () {
                               Navigator.of(context).push(
                                 AppSlideRoute(
-                                  settings: const RouteSettings(name: ExamDetailScreen.routeName),
+                                  settings: const RouteSettings(
+                                    name: ExamDetailScreen.routeName,
+                                  ),
                                   page: const ExamDetailScreen(
                                     subjectTitle: 'Toán cao cấp',
                                     examTitle: 'Đề thi giữa kỳ 2026',
@@ -196,7 +207,8 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                         Expanded(
                           child: _buildSubjectCard(
                             context,
-                            icon: Icons.laptop_chromebook_rounded, // TODO: thay icon Figma
+                            icon: Icons
+                                .laptop_chromebook_rounded, // TODO: thay icon Figma
                             iconBg: const Color(0xFFE0E7FF),
                             iconColor: const Color(0xFF4338CA),
                             title: 'Tin học đại\ncương',
@@ -204,7 +216,9 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                             onTap: () {
                               Navigator.of(context).push(
                                 AppSlideRoute(
-                                  settings: const RouteSettings(name: ExamDetailScreen.routeName),
+                                  settings: const RouteSettings(
+                                    name: ExamDetailScreen.routeName,
+                                  ),
                                   page: const ExamDetailScreen(
                                     subjectTitle: 'Tin học đại cương',
                                     examTitle: 'Đề thi giữa kỳ 2026',
@@ -223,7 +237,8 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                         Expanded(
                           child: _buildSubjectCard(
                             context,
-                            icon: Icons.menu_book_rounded, // TODO: thay icon Figma
+                            icon: Icons
+                                .menu_book_rounded, // TODO: thay icon Figma
                             iconBg: const Color(0xFFFEF0D6),
                             iconColor: const Color(0xFFB45309),
                             title: 'Triết học\nMác - Lênin',
@@ -231,7 +246,9 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                             onTap: () {
                               Navigator.of(context).push(
                                 AppSlideRoute(
-                                  settings: const RouteSettings(name: ExamDetailScreen.routeName),
+                                  settings: const RouteSettings(
+                                    name: ExamDetailScreen.routeName,
+                                  ),
                                   page: const ExamDetailScreen(
                                     subjectTitle: 'Triết học Mác - Lênin',
                                     examTitle: 'Đề thi giữa kỳ 2026',
@@ -245,7 +262,8 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                         Expanded(
                           child: _buildSubjectCard(
                             context,
-                            icon: Icons.balance_rounded, // TODO: thay icon Figma
+                            icon:
+                                Icons.balance_rounded, // TODO: thay icon Figma
                             iconBg: const Color(0xFFFDE8E8),
                             iconColor: const Color(0xFFDC2626),
                             title: 'Pháp luật đại\ncương',
@@ -253,7 +271,9 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                             onTap: () {
                               Navigator.of(context).push(
                                 AppSlideRoute(
-                                  settings: const RouteSettings(name: ExamDetailScreen.routeName),
+                                  settings: const RouteSettings(
+                                    name: ExamDetailScreen.routeName,
+                                  ),
                                   page: const ExamDetailScreen(
                                     subjectTitle: 'Pháp luật đại cương',
                                     examTitle: 'Đề thi giữa kỳ 2026',
@@ -278,7 +298,9 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -296,7 +318,8 @@ class _MockExamListScreenState extends State<MockExamListScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 const Icon(
-                                  Icons.local_fire_department_rounded, // TODO: thay icon Figma
+                                  Icons
+                                      .local_fire_department_rounded, // TODO: thay icon Figma
                                   color: AppColors.primary,
                                   size: 14,
                                 ),

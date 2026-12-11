@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../widgets/app_bottom_navigation.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
@@ -63,7 +64,10 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 20,
+                    ),
                     color: AppColors.textPrimary,
                   ),
                   Expanded(
@@ -88,7 +92,9 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
             // ── Scrollable body ──────────────────────────────────
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -107,19 +113,28 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                     Container(
                       decoration: BoxDecoration(
                         color: AppColors.cardBackground,
-                        borderRadius: BorderRadius.circular(AppTheme.radiusInput),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusInput,
+                        ),
                         border: Border.all(color: AppColors.border, width: 1),
                       ),
                       child: TextField(
                         controller: _searchController,
-                        style: GoogleFonts.inter(fontSize: 14, color: AppColors.textPrimary),
+                        style: GoogleFonts.inter(
+                          fontSize: 14,
+                          color: AppColors.textPrimary,
+                        ),
                         decoration: InputDecoration(
                           hintText: 'Tìm kiếm môn học...',
                           hintStyle: GoogleFonts.inter(
                             fontSize: 14,
                             color: AppColors.inputBorder,
                           ),
-                          prefixIcon: const Icon(Icons.search_rounded, color: AppColors.inputBorder, size: 20),
+                          prefixIcon: const Icon(
+                            Icons.search_rounded,
+                            color: AppColors.inputBorder,
+                            size: 20,
+                          ),
                           border: InputBorder.none,
                           enabledBorder: InputBorder.none,
                           focusedBorder: InputBorder.none,
@@ -236,7 +251,9 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                       foregroundColor: AppColors.textWhite,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppTheme.radiusButton),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusButton,
+                        ),
                       ),
                     ),
                     child: Text(
@@ -255,47 +272,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
         ),
       ),
 
-      // ── Bottom Navigation Bar ────────────────────────────────
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 2, // Học tập tab active
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: AppColors.cardBackground,
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: AppColors.textSecondary,
-        selectedLabelStyle: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600),
-        unselectedLabelStyle: GoogleFonts.inter(fontSize: 10),
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            activeIcon: Icon(Icons.home_rounded),
-            label: 'Trang chủ',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.explore_outlined),
-            activeIcon: Icon(Icons.explore_rounded),
-            label: 'Khám phá',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu_book_outlined),
-            activeIcon: Icon(Icons.menu_book_rounded),
-            label: 'Học tập',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.favorite_outline_rounded),
-            activeIcon: Icon(Icons.favorite_rounded),
-            label: 'Yêu thích',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline_rounded),
-            activeIcon: Icon(Icons.person_rounded),
-            label: 'Cá nhân',
-          ),
-        ],
-        onTap: (index) {
-          // Navigate back to MainNavigationScreen with selected tab
-          Navigator.of(context).pop();
-        },
-      ),
+      bottomNavigationBar: const AppBottomNavigation(),
     );
   }
 

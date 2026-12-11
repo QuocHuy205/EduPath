@@ -11,10 +11,7 @@ import 'course_overview_screen.dart';
 class CourseDetailScreen extends StatefulWidget {
   final CourseModel course;
 
-  const CourseDetailScreen({
-    super.key,
-    required this.course,
-  });
+  const CourseDetailScreen({super.key, required this.course});
 
   @override
   State<CourseDetailScreen> createState() => _CourseDetailScreenState();
@@ -42,7 +39,10 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 20,
+                    ),
                     color: AppColors.textPrimary,
                   ),
                   Expanded(
@@ -83,13 +83,17 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                       padding: const EdgeInsets.all(AppTheme.space16),
                       decoration: BoxDecoration(
                         color: AppColors.cardBackground,
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                         border: Border.all(color: AppColors.border, width: 1),
                       ),
                       child: Row(
                         children: [
                           ImageSlot(
-                            assetPath: widget.course.iconImage ?? 'assets/images/cat_math.png',
+                            assetPath:
+                                widget.course.iconImage ??
+                                'assets/images/cat_math.png',
                             width: 64,
                             height: 64,
                             borderRadius: 14,
@@ -128,7 +132,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                                 ),
                                 const SizedBox(height: AppTheme.space8),
                                 Text(
-                                  '3 tín chỉ  •  48 bài học  •  8.2K học viên',
+                                  '${widget.course.credits}  •  '
+                                  '${widget.course.lessonsCount} bài học  •  '
+                                  '${widget.course.studentsCount}',
                                   style: GoogleFonts.inter(
                                     fontSize: 12,
                                     color: AppColors.textSecondary,
@@ -148,7 +154,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                       children: _tabs.asMap().entries.map((entry) {
                         final isSelected = _selectedTab == entry.key;
                         return Padding(
-                          padding: const EdgeInsets.only(right: AppTheme.space8),
+                          padding: const EdgeInsets.only(
+                            right: AppTheme.space8,
+                          ),
                           child: GestureDetector(
                             onTap: () {
                               setState(() => _selectedTab = entry.key);
@@ -165,7 +173,10 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                                 borderRadius: BorderRadius.circular(20),
                                 border: isSelected
                                     ? null
-                                    : Border.all(color: AppColors.border, width: 1),
+                                    : Border.all(
+                                        color: AppColors.border,
+                                        width: 1,
+                                      ),
                               ),
                               child: Text(
                                 entry.value,
@@ -222,12 +233,12 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     child: InkWell(
                       onTap: () {
                         Navigator.of(context).push(
-                          AppSlideRoute(
-                            page: const CourseOverviewScreen(),
-                          ),
+                          AppSlideRoute(page: const CourseOverviewScreen()),
                         );
                       },
-                      borderRadius: BorderRadius.circular(AppTheme.radiusButton),
+                      borderRadius: BorderRadius.circular(
+                        AppTheme.radiusButton,
+                      ),
                       child: Center(
                         child: Text(
                           'Bắt đầu học',
@@ -250,15 +261,14 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
   }
 
   Widget _buildIntroTab() {
+    final course = widget.course;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Giới thiệu môn học', style: AppTheme.h3),
         const SizedBox(height: AppTheme.space12),
         Text(
-          'Trang bị kiến thức nền tảng về giới hạn, đạo hàm, tích phân '
-          'và đại số tuyến tính; hỗ trợ học tập các ngành kỹ thuật, kinh '
-          'tế và công nghệ.',
+          course.description.isEmpty ? course.subtitle : course.description,
           style: AppTheme.body,
         ),
         const SizedBox(height: AppTheme.space16),
@@ -275,45 +285,59 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
             children: [
               Row(
                 children: [
-                  Expanded(child: _buildStatItem('45 giờ', 'Thời lượng')),
+                  Expanded(
+                    child: _buildStatItem(course.duration, 'Thời lượng'),
+                  ),
                   Container(width: 1, height: 40, color: AppColors.border),
-                  Expanded(child: _buildStatItem('48 bài', 'Bài học')),
+                  Expanded(
+                    child: _buildStatItem(
+                      '${course.lessonsCount} bài',
+                      'Bài học',
+                    ),
+                  ),
                 ],
               ),
               const Divider(color: AppColors.border, height: 24),
               Row(
                 children: [
-                  Expanded(child: _buildStatItem('8 bài', 'Kiểm tra')),
+                  Expanded(
+                    child: _buildStatItem(
+                      '${course.testsCount} bài',
+                      'Kiểm tra',
+                    ),
+                  ),
                   Container(width: 1, height: 40, color: AppColors.border),
-                  Expanded(child: _buildStatItem('20', 'Tài liệu')),
+                  Expanded(
+                    child: _buildStatItem(
+                      '${course.documentsCount}',
+                      'Tài liệu',
+                    ),
+                  ),
                 ],
               ),
             ],
           ),
         ),
 
-        const SizedBox(height: AppTheme.space24),
-
-        // "Bạn sẽ học được gì?"
-        Text('Bạn sẽ học được gì?', style: AppTheme.h3),
-        const SizedBox(height: AppTheme.space12),
-        Container(
-          padding: const EdgeInsets.all(AppTheme.space16),
-          decoration: BoxDecoration(
-            color: AppColors.cardBackground,
-            borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-            border: Border.all(color: AppColors.border, width: 1),
+        if (course.learningOutcomes.isNotEmpty) ...[
+          const SizedBox(height: AppTheme.space24),
+          Text('Bạn sẽ học được gì?', style: AppTheme.h3),
+          const SizedBox(height: AppTheme.space12),
+          Container(
+            padding: const EdgeInsets.all(AppTheme.space16),
+            decoration: BoxDecoration(
+              color: AppColors.cardBackground,
+              borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+              border: Border.all(color: AppColors.border, width: 1),
+            ),
+            child: Column(
+              spacing: AppTheme.space12,
+              children: course.learningOutcomes
+                  .map(_buildLearningOutcome)
+                  .toList(),
+            ),
           ),
-          child: Column(
-            children: [
-              _buildLearningOutcome('Nắm vững các kiến thức giải tích cơ bản'),
-              const SizedBox(height: AppTheme.space12),
-              _buildLearningOutcome('Giải bài toán ma trận và hệ phương trình'),
-              const SizedBox(height: AppTheme.space12),
-              _buildLearningOutcome('Luyện tập theo dạng đề thi đại học'),
-            ],
-          ),
-        ),
+        ],
       ],
     );
   }
@@ -370,7 +394,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
       children: [
         Text('Nội dung chương trình', style: AppTheme.h3),
         const SizedBox(height: AppTheme.space12),
-        ...MockData.courseChapters.map((chapter) {
+        if (widget.course.chapters.isEmpty)
+          Text('Đề cương đang được cập nhật.', style: AppTheme.bodySmall),
+        ...widget.course.chapters.map((chapter) {
           return Container(
             margin: const EdgeInsets.only(bottom: AppTheme.space12),
             padding: const EdgeInsets.all(AppTheme.space16),
@@ -390,7 +416,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                   ),
                   child: Center(
                     child: Text(
-                      '${chapter.number < 10 ? '0' : ''}${chapter.number}',
+                      chapter.number.toString().padLeft(2, '0'),
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -448,7 +474,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '20 tài liệu học tập và 8 bài kiểm tra',
+                '${widget.course.documentsCount} tài liệu học tập và '
+                '${widget.course.testsCount} bài kiểm tra',
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,

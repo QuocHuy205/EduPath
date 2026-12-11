@@ -6,7 +6,9 @@ import '../data/mock_data.dart';
 
 /// Màn 27 – Tài liệu của tôi
 class MyDocumentsScreen extends StatefulWidget {
-  const MyDocumentsScreen({super.key});
+  const MyDocumentsScreen({super.key, this.showStudyOutline = false});
+
+  final bool showStudyOutline;
 
   @override
   State<MyDocumentsScreen> createState() => _MyDocumentsScreenState();
@@ -18,6 +20,9 @@ class _MyDocumentsScreenState extends State<MyDocumentsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final documents = widget.showStudyOutline
+        ? [MockData.studyOutline]
+        : MockData.myDocuments;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -35,13 +40,18 @@ class _MyDocumentsScreenState extends State<MyDocumentsScreen> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 20,
+                    ),
                     color: AppColors.textPrimary,
                   ),
                   Expanded(
                     child: Center(
                       child: Text(
-                        'Tài liệu của tôi',
+                        widget.showStudyOutline
+                            ? 'Cheat Sheet tóm tắt'
+                            : 'Tài liệu của tôi',
                         style: AppTheme.h2,
                       ),
                     ),
@@ -58,47 +68,51 @@ class _MyDocumentsScreenState extends State<MyDocumentsScreen> {
             const SizedBox(height: AppTheme.space16),
 
             // Filter tabs
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
-              child: Row(
-                children: _tabs.asMap().entries.map((entry) {
-                  final isSelected = _selectedTab == entry.key;
-                  return Padding(
-                    padding: const EdgeInsets.only(right: AppTheme.space8),
-                    child: GestureDetector(
-                      onTap: () {
-                        setState(() => _selectedTab = entry.key);
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppTheme.space12,
-                          vertical: AppTheme.space8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? AppColors.primary
-                              : AppColors.cardBackground,
-                          borderRadius: BorderRadius.circular(20),
-                          border: isSelected
-                              ? null
-                              : Border.all(color: AppColors.border, width: 1),
-                        ),
-                        child: Text(
-                          entry.value,
-                          style: GoogleFonts.inter(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500,
+            if (!widget.showStudyOutline)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
+                child: Wrap(
+                  runSpacing: AppTheme.space8,
+                  children: _tabs.asMap().entries.map((entry) {
+                    final isSelected = _selectedTab == entry.key;
+                    return Padding(
+                      padding: const EdgeInsets.only(right: AppTheme.space8),
+                      child: GestureDetector(
+                        onTap: () {
+                          setState(() => _selectedTab = entry.key);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppTheme.space12,
+                            vertical: AppTheme.space8,
+                          ),
+                          decoration: BoxDecoration(
                             color: isSelected
-                                ? AppColors.textWhite
-                                : AppColors.textPrimary,
+                                ? AppColors.primary
+                                : AppColors.cardBackground,
+                            borderRadius: BorderRadius.circular(20),
+                            border: isSelected
+                                ? null
+                                : Border.all(color: AppColors.border, width: 1),
+                          ),
+                          child: Text(
+                            entry.value,
+                            style: GoogleFonts.inter(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: isSelected
+                                  ? AppColors.textWhite
+                                  : AppColors.textPrimary,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  );
-                }).toList(),
+                    );
+                  }).toList(),
+                ),
               ),
-            ),
 
             const SizedBox(height: AppTheme.space16),
 
@@ -112,65 +126,69 @@ class _MyDocumentsScreenState extends State<MyDocumentsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Document items
-                    ...MockData.myDocuments.map((doc) {
+                    ...documents.map((doc) {
                       return Padding(
-                        padding: const EdgeInsets.only(bottom: AppTheme.space12),
+                        padding: const EdgeInsets.only(
+                          bottom: AppTheme.space12,
+                        ),
                         child: _buildDocumentRow(context, doc),
                       );
                     }),
 
-                    const SizedBox(height: AppTheme.space24),
+                    if (!widget.showStudyOutline) ...[
+                      const SizedBox(height: AppTheme.space24),
 
-                    // Library summary
-                    Text('Thư viện học tập', style: AppTheme.h3),
-                    const SizedBox(height: AppTheme.space12),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(AppTheme.space16),
-                      decoration: BoxDecoration(
-                        color: AppColors.primaryLight,
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                      // Library summary
+                      Text('Thư viện học tập', style: AppTheme.h3),
+                      const SizedBox(height: AppTheme.space12),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(AppTheme.space16),
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryLight,
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.radiusCard,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${MockData.myDocuments.length} tài liệu đã lưu',
+                              style: GoogleFonts.inter(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            const SizedBox(height: AppTheme.space4),
+                            Text(
+                              'PDF, bài giảng và đề cương của các môn học',
+                              style: GoogleFonts.inter(
+                                fontSize: 13,
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                            const SizedBox(height: AppTheme.space8),
+                            Text(
+                              'Sắp xếp theo môn học  •  Cập nhật gần đây',
+                              style: GoogleFonts.inter(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '${MockData.myDocuments.length} tài liệu đã lưu',
-                            style: GoogleFonts.inter(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          const SizedBox(height: AppTheme.space4),
-                          Text(
-                            'PDF, bài giảng và đề cương của các môn học',
-                            style: GoogleFonts.inter(
-                              fontSize: 13,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                          const SizedBox(height: AppTheme.space8),
-                          Text(
-                            'Sắp xếp theo môn học  •  Cập nhật gần đây',
-                            style: GoogleFonts.inter(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
 
-                    const SizedBox(height: AppTheme.space24),
+                      const SizedBox(height: AppTheme.space24),
 
-                    // Suggested documents
-                    Text('Tài liệu nên xem tiếp', style: AppTheme.h3),
-                    const SizedBox(height: AppTheme.space12),
-                    _buildSuggestedDocRow(
-                      'Đề thi thử Toán cao cấp',
-                    ),
+                      // Suggested documents
+                      Text('Tài liệu nên xem tiếp', style: AppTheme.h3),
+                      const SizedBox(height: AppTheme.space12),
+                      _buildSuggestedDocRow('Đề thi thử Toán cao cấp'),
+                    ],
 
                     const SizedBox(height: AppTheme.space32),
                   ],
@@ -203,11 +221,7 @@ class _MyDocumentsScreenState extends State<MyDocumentsScreen> {
             color: doc.iconColor,
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(
-            fileIcon,
-            color: AppColors.textWhite,
-            size: 24,
-          ),
+          child: Icon(fileIcon, color: AppColors.textWhite, size: 24),
         ),
         const SizedBox(width: AppTheme.space12),
         Expanded(
@@ -236,27 +250,25 @@ class _MyDocumentsScreenState extends State<MyDocumentsScreen> {
           ),
         ),
         IconButton(
+          tooltip: 'Tải tài liệu',
           onPressed: () {
             // TODO: Tải tài liệu (giả lập)
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('Tải ${doc.fileName} (giả lập)')),
             );
           },
-          icon: const Icon(
-            Icons.download_rounded, // TODO: thay icon Figma
-            color: AppColors.primary,
-            size: 22,
+          icon: Image.asset(
+            'assets/icons/ic_download.png',
+            width: 20,
+            height: 20,
           ),
         ),
         IconButton(
+          tooltip: 'Tùy chọn tài liệu',
           onPressed: () {
             // TODO: Menu tùy chọn
           },
-          icon: const Icon(
-            Icons.more_vert_rounded, // TODO: thay icon Figma
-            color: AppColors.textSecondary,
-            size: 22,
-          ),
+          icon: Image.asset('assets/icons/ic_more.png', width: 20, height: 20),
         ),
       ],
     );

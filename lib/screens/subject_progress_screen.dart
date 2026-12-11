@@ -4,7 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
 import '../data/mock_data.dart';
-import 'main_navigation_screen.dart';
+import '../widgets/app_bottom_navigation.dart';
 import 'course_detail_screen.dart';
 
 /// Màn 62 – Tiến độ theo môn
@@ -21,26 +21,14 @@ class _SubjectProgressScreenState extends State<SubjectProgressScreen> {
   int _selectedTab = 0; // 0: Đang học, 1: Đã hoàn thành
 
   final List<Map<String, dynamic>> _inProgressSubjects = [
-    {
-      'title': 'Toán cao cấp',
-      'progress': 0.75,
-      'percentageText': '75%',
-    },
-    {
-      'title': 'Tin học đại cương',
-      'progress': 0.60,
-      'percentageText': '60%',
-    },
+    {'title': 'Toán cao cấp', 'progress': 0.75, 'percentageText': '75%'},
+    {'title': 'Tin học đại cương', 'progress': 0.60, 'percentageText': '60%'},
     {
       'title': 'Triết học Mác – Lênin',
       'progress': 0.40,
       'percentageText': '40%',
     },
-    {
-      'title': 'Pháp luật đại cương',
-      'progress': 0.20,
-      'percentageText': '20%',
-    },
+    {'title': 'Pháp luật đại cương', 'progress': 0.20, 'percentageText': '20%'},
     {
       'title': 'Kinh tế chính trị',
       'progress': 0.02, // Minimal sliver
@@ -49,16 +37,8 @@ class _SubjectProgressScreenState extends State<SubjectProgressScreen> {
   ];
 
   final List<Map<String, dynamic>> _completedSubjects = [
-    {
-      'title': 'Nhập môn lập trình',
-      'progress': 1.0,
-      'percentageText': '100%',
-    },
-    {
-      'title': 'Kỹ năng giao tiếp',
-      'progress': 1.0,
-      'percentageText': '100%',
-    },
+    {'title': 'Nhập môn lập trình', 'progress': 1.0, 'percentageText': '100%'},
+    {'title': 'Kỹ năng giao tiếp', 'progress': 1.0, 'percentageText': '100%'},
   ];
 
   @override
@@ -66,6 +46,7 @@ class _SubjectProgressScreenState extends State<SubjectProgressScreen> {
     final list = _selectedTab == 0 ? _inProgressSubjects : _completedSubjects;
 
     return Scaffold(
+      bottomNavigationBar: const AppBottomNavigation(),
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
@@ -149,7 +130,8 @@ class _SubjectProgressScreenState extends State<SubjectProgressScreen> {
                   vertical: AppTheme.space8,
                 ),
                 itemCount: list.length,
-                separatorBuilder: (_, _) => const SizedBox(height: AppTheme.space12),
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: AppTheme.space12),
                 itemBuilder: (context, index) {
                   final item = list[index];
                   return _buildSubjectProgressCard(
@@ -162,9 +144,7 @@ class _SubjectProgressScreenState extends State<SubjectProgressScreen> {
                         orElse: () => MockData.searchResults[0],
                       );
                       Navigator.of(context).push(
-                        AppSlideRoute(
-                          page: CourseDetailScreen(course: course),
-                        ),
+                        AppSlideRoute(page: CourseDetailScreen(course: course)),
                       );
                     },
                   );
@@ -173,7 +153,6 @@ class _SubjectProgressScreenState extends State<SubjectProgressScreen> {
             ),
 
             // Fixed Bottom Navigation Bar (Tab 2 Active)
-            _buildBottomNav(context),
           ],
         ),
       ),
@@ -190,8 +169,12 @@ class _SubjectProgressScreenState extends State<SubjectProgressScreen> {
       child: ElevatedButton(
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
-          backgroundColor: isSelected ? AppColors.primary : AppColors.primaryLight,
-          foregroundColor: isSelected ? AppColors.textWhite : AppColors.textSecondary,
+          backgroundColor: isSelected
+              ? AppColors.primary
+              : AppColors.primaryLight,
+          foregroundColor: isSelected
+              ? AppColors.textWhite
+              : AppColors.textSecondary,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppTheme.radiusButton),
@@ -261,115 +244,13 @@ class _SubjectProgressScreenState extends State<SubjectProgressScreen> {
                   value: progress,
                   minHeight: 8,
                   backgroundColor: const Color(0xFFE2E8F0),
-                  valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                  valueColor: const AlwaysStoppedAnimation<Color>(
+                    AppColors.primary,
+                  ),
                 ),
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBottomNav(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.cardBackground,
-        border: Border(
-          top: BorderSide(
-            color: AppColors.border,
-            width: 1,
-          ),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 64,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildNavItem(
-                context,
-                index: 0,
-                label: 'Trang chủ',
-                icon: Icons.home_outlined,
-                isActive: false,
-              ),
-              _buildNavItem(
-                context,
-                index: 1,
-                label: 'Khám phá',
-                icon: Icons.search_rounded,
-                isActive: false,
-              ),
-              _buildNavItem(
-                context,
-                index: 2,
-                label: 'Học tập',
-                icon: Icons.article_rounded,
-                isActive: true,
-              ),
-              _buildNavItem(
-                context,
-                index: 3,
-                label: 'Yêu thích',
-                icon: Icons.favorite_outline_rounded,
-                isActive: false,
-              ),
-              _buildNavItem(
-                context,
-                index: 4,
-                label: 'Cá nhân',
-                icon: Icons.person_outline_rounded,
-                isActive: false,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNavItem(
-    BuildContext context, {
-    required int index,
-    required String label,
-    required IconData icon,
-    required bool isActive,
-  }) {
-    final color = isActive ? AppColors.primary : AppColors.textSecondary;
-
-    return Expanded(
-      child: InkWell(
-        onTap: () {
-          Navigator.of(context).pushAndRemoveUntil(
-            PageRouteBuilder(
-              pageBuilder: (context, animation, secondaryAnimation) =>
-                  MainNavigationScreen(initialIndex: index),
-              transitionDuration: Duration.zero,
-            ),
-            (route) => false,
-          );
-        },
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              color: color,
-              size: 22,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
-                color: color,
-              ),
-            ),
-          ],
         ),
       ),
     );

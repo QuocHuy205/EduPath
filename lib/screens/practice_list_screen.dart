@@ -41,7 +41,10 @@ class _PracticeListScreenState extends State<PracticeListScreen> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20), // TODO: thay icon Figma
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 20,
+                    ), // TODO: thay icon Figma
                     color: AppColors.textPrimary,
                   ),
                   Expanded(
@@ -74,7 +77,9 @@ class _PracticeListScreenState extends State<PracticeListScreen> {
                     child: GestureDetector(
                       onTap: () => setState(() => _selectedTab = 0),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: AppTheme.space12),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppTheme.space12,
+                        ),
                         decoration: BoxDecoration(
                           color: _selectedTab == 0
                               ? AppColors.primaryLight
@@ -107,14 +112,14 @@ class _PracticeListScreenState extends State<PracticeListScreen> {
                     child: GestureDetector(
                       onTap: () {
                         setState(() => _selectedTab = 1);
-                        Navigator.of(context).push(
-                          AppSlideRoute(
-                            page: const MockExamListScreen(),
-                          ),
-                        );
+                        Navigator.of(
+                          context,
+                        ).push(AppSlideRoute(page: const MockExamListScreen()));
                       },
                       child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: AppTheme.space12),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppTheme.space12,
+                        ),
                         decoration: BoxDecoration(
                           color: _selectedTab == 1
                               ? AppColors.primaryLight
@@ -151,7 +156,9 @@ class _PracticeListScreenState extends State<PracticeListScreen> {
             // Scrollable Content
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -160,7 +167,9 @@ class _PracticeListScreenState extends State<PracticeListScreen> {
                       padding: const EdgeInsets.all(AppTheme.space16),
                       decoration: BoxDecoration(
                         color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                       ),
                       child: Row(
                         children: [
@@ -201,7 +210,9 @@ class _PracticeListScreenState extends State<PracticeListScreen> {
                                   '3 bài tập đang chờ bạn hoàn thành!',
                                   style: GoogleFonts.inter(
                                     fontSize: 12,
-                                    color: AppColors.textWhite.withValues(alpha: 0.85),
+                                    color: AppColors.textWhite.withValues(
+                                      alpha: 0.85,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -233,11 +244,14 @@ class _PracticeListScreenState extends State<PracticeListScreen> {
                     const SizedBox(height: AppTheme.space12),
 
                     // Filter chips
-                    Row(
+                    Wrap(
+                      runSpacing: AppTheme.space8,
                       children: _subjects.asMap().entries.map((entry) {
                         final isSelected = _selectedSubject == entry.key;
                         return Padding(
-                          padding: const EdgeInsets.only(right: AppTheme.space8),
+                          padding: const EdgeInsets.only(
+                            right: AppTheme.space8,
+                          ),
                           child: GestureDetector(
                             onTap: () {
                               setState(() => _selectedSubject = entry.key);
@@ -384,7 +398,9 @@ class _PracticeListScreenState extends State<PracticeListScreen> {
                         backgroundColor: AppColors.primary,
                         foregroundColor: AppColors.textWhite,
                         elevation: 0,
-                        padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppTheme.space16,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(18),
                         ),
@@ -400,7 +416,10 @@ class _PracticeListScreenState extends State<PracticeListScreen> {
                             ),
                           ),
                           const SizedBox(width: AppTheme.space4),
-                          const Icon(Icons.arrow_forward_rounded, size: 14), // TODO: thay icon Figma
+                          const Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 14,
+                          ), // TODO: thay icon Figma
                         ],
                       ),
                     ),

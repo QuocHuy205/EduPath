@@ -19,15 +19,11 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _passwordController = TextEditingController();
 
   void _login() {
-    Navigator.of(context).pushReplacement(
-      AppSlideRoute(page: const MainNavigationScreen()),
-    );
+    MainNavigationScreen.open(context);
   }
 
   void _goToRegister() {
-    Navigator.of(context).push(
-      AppSlideRoute(page: const RegisterScreen()),
-    );
+    Navigator.of(context).push(AppSlideRoute(page: const RegisterScreen()));
   }
 
   @override
@@ -270,10 +266,7 @@ class _SocialButton extends StatelessWidget {
   final String iconPath;
   final VoidCallback onTap;
 
-  const _SocialButton({
-    required this.iconPath,
-    required this.onTap,
-  });
+  const _SocialButton({required this.iconPath, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

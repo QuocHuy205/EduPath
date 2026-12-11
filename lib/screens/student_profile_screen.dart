@@ -3,14 +3,21 @@ import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
-import 'main_navigation_screen.dart';
+import '../widgets/app_card.dart';
+import 'account_settings_screen.dart';
 import 'edit_profile_screen.dart';
+import 'help_center_screen.dart';
+import 'monthly_schedule_screen.dart';
+import 'my_courses_screen.dart';
+import 'notification_list_screen.dart';
 
 /// Màn 81 – Hồ sơ cá nhân
 class StudentProfileScreen extends StatelessWidget {
   static const String routeName = '/student_profile';
 
-  const StudentProfileScreen({super.key});
+  const StudentProfileScreen({super.key, this.showBackButton = true});
+
+  final bool showBackButton;
 
   @override
   Widget build(BuildContext context) {
@@ -28,14 +35,18 @@ class StudentProfileScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  IconButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      size: 20,
-                    ), // TODO: thay icon Figma
-                    color: AppColors.textPrimary,
-                  ),
+                  if (showBackButton)
+                    IconButton(
+                      tooltip: 'Quay lại',
+                      onPressed: () => Navigator.of(context).maybePop(),
+                      icon: const Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        size: 20,
+                      ),
+                      color: AppColors.textPrimary,
+                    )
+                  else
+                    const SizedBox(width: AppTheme.space12),
                   Expanded(
                     child: Text(
                       'Hồ sơ cá nhân',
@@ -70,7 +81,9 @@ class StudentProfileScreen extends StatelessWidget {
                       width: double.infinity,
                       decoration: BoxDecoration(
                         color: AppColors.cardBackground,
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                         border: Border.all(color: AppColors.border, width: 1),
                       ),
                       child: Column(
@@ -110,7 +123,8 @@ class StudentProfileScreen extends StatelessWidget {
                                 const SizedBox(width: AppTheme.space16),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'Hồ Thị Hải Ly',
@@ -125,7 +139,9 @@ class StudentProfileScreen extends StatelessWidget {
                                         'Sinh viên · Đại học VKU',
                                         style: GoogleFonts.inter(
                                           fontSize: 13,
-                                          color: AppColors.textWhite.withValues(alpha: 0.85),
+                                          color: AppColors.textWhite.withValues(
+                                            alpha: 0.85,
+                                          ),
                                         ),
                                       ),
                                       const SizedBox(height: AppTheme.space8),
@@ -136,7 +152,9 @@ class StudentProfileScreen extends StatelessWidget {
                                         ),
                                         decoration: BoxDecoration(
                                           color: AppColors.textWhite,
-                                          borderRadius: BorderRadius.circular(12),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
                                         ),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
@@ -149,7 +167,9 @@ class StudentProfileScreen extends StatelessWidget {
                                                 shape: BoxShape.circle,
                                               ),
                                             ),
-                                            const SizedBox(width: AppTheme.space4),
+                                            const SizedBox(
+                                              width: AppTheme.space4,
+                                            ),
                                             Text(
                                               'Đã xác thực',
                                               style: GoogleFonts.inter(
@@ -195,7 +215,8 @@ class StudentProfileScreen extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             'Mã sinh viên',
@@ -218,7 +239,8 @@ class StudentProfileScreen extends StatelessWidget {
                                     ),
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             'Lớp / Khóa',
@@ -242,7 +264,10 @@ class StudentProfileScreen extends StatelessWidget {
                                   ],
                                 ),
                                 const SizedBox(height: AppTheme.space12),
-                                const Divider(height: 1, color: AppColors.border),
+                                const Divider(
+                                  height: 1,
+                                  color: AppColors.border,
+                                ),
                                 const SizedBox(height: AppTheme.space12),
                                 Text(
                                   'Hồ sơ học tập đã kết nối với EduPath',
@@ -275,7 +300,9 @@ class StudentProfileScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(AppTheme.space16),
                       decoration: BoxDecoration(
                         color: AppColors.cardBackground,
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                         border: Border.all(color: AppColors.border, width: 1),
                       ),
                       child: Column(
@@ -299,11 +326,31 @@ class StudentProfileScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: AppTheme.space16),
 
-                          _buildAcademicRow('Trường', 'Đại học VKU', isShaded: true),
-                          _buildAcademicRow('Khoa', 'Công nghệ thông tin', isShaded: false),
-                          _buildAcademicRow('Ngành học', 'Công nghệ phần mềm', isShaded: true),
-                          _buildAcademicRow('Lớp sinh hoạt', '23SE4', isShaded: false),
-                          _buildAcademicRow('Niên khóa', '2023 – 2027', isShaded: true),
+                          _buildAcademicRow(
+                            'Trường',
+                            'Đại học VKU',
+                            isShaded: true,
+                          ),
+                          _buildAcademicRow(
+                            'Khoa',
+                            'Công nghệ thông tin',
+                            isShaded: false,
+                          ),
+                          _buildAcademicRow(
+                            'Ngành học',
+                            'Công nghệ phần mềm',
+                            isShaded: true,
+                          ),
+                          _buildAcademicRow(
+                            'Lớp sinh hoạt',
+                            '23SE4',
+                            isShaded: false,
+                          ),
+                          _buildAcademicRow(
+                            'Niên khóa',
+                            '2023 – 2027',
+                            isShaded: true,
+                          ),
                         ],
                       ),
                     ),
@@ -316,7 +363,9 @@ class StudentProfileScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(AppTheme.space16),
                       decoration: BoxDecoration(
                         color: AppColors.cardBackground,
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                         border: Border.all(color: AppColors.border, width: 1),
                       ),
                       child: Column(
@@ -371,22 +420,28 @@ class StudentProfileScreen extends StatelessWidget {
                     ),
 
                     const SizedBox(height: AppTheme.space24),
+                    const _ProfileLinks(),
+                    const SizedBox(height: AppTheme.space24),
                   ],
                 ),
               ),
             ),
-
-            // Fixed Bottom Navigation Bar
-            _buildBottomNav(context),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildAcademicRow(String label, String value, {required bool isShaded}) {
+  Widget _buildAcademicRow(
+    String label,
+    String value, {
+    required bool isShaded,
+  }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppTheme.space12, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppTheme.space12,
+        vertical: 10,
+      ),
       decoration: BoxDecoration(
         color: isShaded ? const Color(0xFFF8FAF8) : Colors.transparent,
         borderRadius: BorderRadius.circular(8),
@@ -394,96 +449,61 @@ class StudentProfileScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            label,
-            style: GoogleFonts.inter(
-              fontSize: 13,
-              color: AppColors.textSecondary,
+          Expanded(
+            child: Text(
+              label,
+              style: GoogleFonts.inter(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+              ),
             ),
           ),
-          Text(
-            value,
-            style: GoogleFonts.inter(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+          const SizedBox(width: AppTheme.space8),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: GoogleFonts.inter(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+              ),
             ),
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildBottomNav(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.cardBackground,
-        border: Border(
-          top: BorderSide(
-            color: AppColors.border,
-            width: 1,
-          ),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 64,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildNavItem(context, index: 0, label: 'Trang chủ', icon: Icons.home_outlined),
-              _buildNavItem(context, index: 1, label: 'Khám phá', icon: Icons.search_rounded),
-              _buildNavItem(context, index: 2, label: 'Học tập', icon: Icons.article_rounded, isActive: true),
-              _buildNavItem(context, index: 3, label: 'Yêu thích', icon: Icons.favorite_outline_rounded),
-              _buildNavItem(context, index: 4, label: 'Cá nhân', icon: Icons.person_outline_rounded),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+class _ProfileLinks extends StatelessWidget {
+  const _ProfileLinks();
 
-  Widget _buildNavItem(
-    BuildContext context, {
-    required int index,
-    required String label,
-    required IconData icon,
-    bool isActive = false,
-  }) {
-    final color = isActive ? AppColors.primary : AppColors.textSecondary;
+  @override
+  Widget build(BuildContext context) {
+    const links = <(String, Widget)>[
+      ('Môn học của tôi', MyCoursesScreen()),
+      ('Lịch học & Thời khóa biểu', MonthlyScheduleScreen()),
+      ('Thông báo', NotificationListScreen()),
+      ('Cài đặt tài khoản', AccountSettingsScreen()),
+      ('Trợ giúp & Hỗ trợ', HelpCenterScreen()),
+    ];
 
-    return Expanded(
-      child: InkWell(
-        onTap: () {
-          Navigator.of(context).pushAndRemoveUntil(
-            PageRouteBuilder(
-              pageBuilder: (context, animation, secondaryAnimation) =>
-                  MainNavigationScreen(initialIndex: index),
-              transitionDuration: Duration.zero,
-            ),
-            (route) => false,
-          );
-        },
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              color: color,
-              size: 22,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
-                color: color,
+    return AppCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          for (final (label, screen) in links)
+            ListTile(
+              title: Text(label, style: AppTheme.body),
+              trailing: const Icon(
+                Icons.chevron_right,
+                color: AppColors.primary,
               ),
+              onTap: () =>
+                  Navigator.of(context).push(AppSlideRoute(page: screen)),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }

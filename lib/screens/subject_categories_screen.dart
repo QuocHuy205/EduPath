@@ -5,15 +5,12 @@ import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
 import '../data/mock_data.dart';
 import 'search_screen.dart';
-import 'main_navigation_screen.dart';
+import '../widgets/app_bottom_navigation.dart';
 
 class SubjectCategoriesScreen extends StatefulWidget {
   final bool showBackButton;
 
-  const SubjectCategoriesScreen({
-    super.key,
-    this.showBackButton = true,
-  });
+  const SubjectCategoriesScreen({super.key, this.showBackButton = true});
 
   @override
   State<SubjectCategoriesScreen> createState() =>
@@ -83,9 +80,9 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
               // Ô tìm kiếm môn học
               GestureDetector(
                 onTap: () {
-                  Navigator.of(context).push(
-                    AppSlideRoute(page: const SearchScreen()),
-                  );
+                  Navigator.of(
+                    context,
+                  ).push(AppSlideRoute(page: const SearchScreen()));
                 },
                 child: Container(
                   height: 48,
@@ -193,8 +190,9 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: () {},
-                        borderRadius:
-                            BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -234,108 +232,8 @@ class _SubjectCategoriesScreenState extends State<SubjectCategoriesScreen> {
         ),
       ),
       bottomNavigationBar: widget.showBackButton
-          ? Container(
-              decoration: const BoxDecoration(
-                color: AppColors.cardBackground,
-                border: Border(
-                  top: BorderSide(
-                    color: AppColors.border,
-                    width: 1,
-                  ),
-                ),
-              ),
-              child: SafeArea(
-                top: false,
-                child: SizedBox(
-                  height: 64,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      _buildCatNavItem(
-                        context,
-                        label: 'Trang chủ',
-                        icon: Icons.home_outlined,
-                        isSelected: false,
-                        onTap: () {
-                          Navigator.of(context).pushAndRemoveUntil(
-                            PageRouteBuilder(
-                              pageBuilder: (context, animation,
-                                      secondaryAnimation) =>
-                                  const MainNavigationScreen(initialIndex: 0),
-                              transitionDuration: Duration.zero,
-                            ),
-                            (route) => false,
-                          );
-                        },
-                      ),
-                      _buildCatNavItem(
-                        context,
-                        label: 'Khám phá',
-                        icon: Icons.search_rounded,
-                        isSelected: true,
-                        onTap: () {},
-                      ),
-                      _buildCatNavItem(
-                        context,
-                        label: 'Học tập',
-                        icon: Icons.article_outlined,
-                        isSelected: false,
-                        onTap: () {},
-                      ),
-                      _buildCatNavItem(
-                        context,
-                        label: 'Yêu thích',
-                        icon: Icons.favorite_outline_rounded,
-                        isSelected: false,
-                        onTap: () {},
-                      ),
-                      _buildCatNavItem(
-                        context,
-                        label: 'Cá nhân',
-                        icon: Icons.person_outline_rounded,
-                        isSelected: false,
-                        onTap: () {},
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            )
+          ? const AppBottomNavigation()
           : null,
-    );
-  }
-
-  Widget _buildCatNavItem(
-    BuildContext context, {
-    required String label,
-    required IconData icon,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    final color = isSelected ? AppColors.primary : AppColors.textSecondary;
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              color: color,
-              size: 22,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                color: color,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

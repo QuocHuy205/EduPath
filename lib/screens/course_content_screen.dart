@@ -1,14 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../data/mock_data.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
 import 'lecture_video_screen.dart';
+import 'practice_list_screen.dart';
 import 'quiz_screen.dart';
 
 /// Màn 32 – Nội dung khóa học
 class CourseContentScreen extends StatefulWidget {
-  const CourseContentScreen({super.key});
+  const CourseContentScreen({
+    super.key,
+    this.course = MockData.mathCourse,
+    this.chapterNumber = 1,
+  });
+
+  final CourseModel course;
+  final int chapterNumber;
 
   @override
   State<CourseContentScreen> createState() => _CourseContentScreenState();
@@ -16,10 +25,18 @@ class CourseContentScreen extends StatefulWidget {
 
 class _CourseContentScreenState extends State<CourseContentScreen> {
   int _selectedFilter = 0;
-  final List<String> _filters = ['Tất cả', 'Bài giảng', 'Tài liệu', 'Thảo luận'];
+  final List<String> _filters = [
+    'Tất cả',
+    'Bài giảng',
+    'Tài liệu',
+    'Thảo luận',
+  ];
 
   @override
   Widget build(BuildContext context) {
+    final course = widget.course;
+    final isMathPreview = course.id == MockData.mathCourse.id;
+    final progress = isMathPreview ? 0.35 : course.progress;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -36,7 +53,10 @@ class _CourseContentScreenState extends State<CourseContentScreen> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20), // TODO: thay icon Figma
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 20,
+                    ), // TODO: thay icon Figma
                     color: AppColors.textPrimary,
                   ),
                   Expanded(
@@ -63,7 +83,8 @@ class _CourseContentScreenState extends State<CourseContentScreen> {
             // Filter Tabs
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
-              child: Row(
+              child: Wrap(
+                runSpacing: AppTheme.space8,
                 children: _filters.asMap().entries.map((entry) {
                   final isSelected = _selectedFilter == entry.key;
                   return Padding(
@@ -108,7 +129,9 @@ class _CourseContentScreenState extends State<CourseContentScreen> {
             // Scrollable Lessons
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -117,7 +140,9 @@ class _CourseContentScreenState extends State<CourseContentScreen> {
                       padding: const EdgeInsets.all(AppTheme.space16),
                       decoration: BoxDecoration(
                         color: AppColors.cardBackground,
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                         border: Border.all(color: AppColors.border, width: 1),
                       ),
                       child: Column(
@@ -135,7 +160,7 @@ class _CourseContentScreenState extends State<CourseContentScreen> {
                                 ),
                               ),
                               Text(
-                                '35%',
+                                '${(progress * 100).round()}%',
                                 style: GoogleFonts.inter(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
@@ -147,8 +172,8 @@ class _CourseContentScreenState extends State<CourseContentScreen> {
                           const SizedBox(height: AppTheme.space8),
                           ClipRRect(
                             borderRadius: BorderRadius.circular(4),
-                            child: const LinearProgressIndicator(
-                              value: 0.35,
+                            child: LinearProgressIndicator(
+                              value: progress,
                               minHeight: 6,
                               backgroundColor: AppColors.border,
                               valueColor: AlwaysStoppedAnimation<Color>(
@@ -158,7 +183,9 @@ class _CourseContentScreenState extends State<CourseContentScreen> {
                           ),
                           const SizedBox(height: AppTheme.space8),
                           Text(
-                            'Hoàn thành 7/20 bài học',
+                            isMathPreview
+                                ? 'Hoàn thành 7/20 bài học'
+                                : 'Hoàn thành ${(progress * course.lessonsCount).round()}/${course.lessonsCount} bài học',
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               color: AppColors.textSecondary,
@@ -170,100 +197,127 @@ class _CourseContentScreenState extends State<CourseContentScreen> {
 
                     const SizedBox(height: AppTheme.space24),
 
-                    // Section: Chương 1
-                    Text(
-                      'Chương 1: Hàm số và giới hạn',
-                      style: GoogleFonts.inter(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                    if (isMathPreview) ...[
+                      // Section: Chương 1
+                      Text(
+                        'Chương 1: Hàm số và giới hạn',
+                        style: GoogleFonts.inter(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: AppTheme.space12),
+                      const SizedBox(height: AppTheme.space12),
 
-                    // Lesson 1.1 Video
-                    _buildLessonCard(
-                      context,
-                      icon: Icons.play_arrow_rounded, // TODO: thay icon Figma
-                      iconBg: const Color(0xFFEAF8EF),
-                      title: '1.1 Khái niệm hàm số',
-                      subtitle: 'Video • 15 phút',
-                      onTap: () {
-                        Navigator.of(context).push(
-                          AppSlideRoute(
-                            page: const LectureVideoScreen(
-                              title: '1.1 Khái niệm hàm số',
+                      // Lesson 1.1 Video
+                      _buildLessonCard(
+                        context,
+                        icon: Icons.play_arrow_rounded, // TODO: thay icon Figma
+                        iconBg: const Color(0xFFEAF8EF),
+                        title: '1.1 Khái niệm hàm số',
+                        subtitle: 'Video • 15 phút',
+                        onTap: () {
+                          Navigator.of(context).push(
+                            AppSlideRoute(
+                              page: const LectureVideoScreen(
+                                title: '1.1 Khái niệm hàm số',
+                              ),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: AppTheme.space12),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: AppTheme.space12),
 
-                    // Lesson 1.2 Video
-                    _buildLessonCard(
-                      context,
-                      icon: Icons.play_arrow_rounded, // TODO: thay icon Figma
-                      iconBg: const Color(0xFFEBF2FE),
-                      title: '1.2 Giới hạn của hàm số',
-                      subtitle: 'Video • 18 phút',
-                      onTap: () {
-                        Navigator.of(context).push(
-                          AppSlideRoute(
-                            page: const LectureVideoScreen(
-                              title: '1.2 Giới hạn của hàm số',
+                      // Lesson 1.2 Video
+                      _buildLessonCard(
+                        context,
+                        icon: Icons.play_arrow_rounded, // TODO: thay icon Figma
+                        iconBg: const Color(0xFFEBF2FE),
+                        title: '1.2 Giới hạn của hàm số',
+                        subtitle: 'Video • 18 phút',
+                        onTap: () {
+                          Navigator.of(context).push(
+                            AppSlideRoute(
+                              page: const LectureVideoScreen(
+                                title: '1.2 Giới hạn của hàm số',
+                              ),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: AppTheme.space12),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: AppTheme.space12),
 
-                    // Lesson 1.3 Exercise
-                    _buildLessonCard(
-                      context,
-                      icon: Icons.description_outlined, // TODO: thay icon Figma
-                      iconBg: const Color(0xFFEAF8EF),
-                      title: '1.3 Hàm số liên tục',
-                      subtitle: 'Bài tập • 10 câu',
-                      onTap: () {
-                        Navigator.of(context).push(
-                          AppSlideRoute(
-                            page: const QuizScreen(
-                              title: '1.3 Hàm số liên tục',
+                      // Lesson 1.3 Exercise
+                      _buildLessonCard(
+                        context,
+                        icon:
+                            Icons.description_outlined, // TODO: thay icon Figma
+                        iconBg: const Color(0xFFEAF8EF),
+                        title: '1.3 Hàm số liên tục',
+                        subtitle: 'Bài tập • 10 câu',
+                        onTap: () {
+                          Navigator.of(context).push(
+                            AppSlideRoute(
+                              page: const QuizScreen(
+                                title: '1.3 Hàm số liên tục',
+                              ),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: AppTheme.space12),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: AppTheme.space12),
 
-                    // Lesson 1.4 Exercise
-                    _buildLessonCard(
-                      context,
-                      icon: Icons.description_outlined, // TODO: thay icon Figma
-                      iconBg: const Color(0xFFEBF2FE),
-                      title: '1.4 Bài tập chương 1',
-                      subtitle: 'Bài tập • 20 câu',
-                      onTap: () {
-                        Navigator.of(context).push(
-                          AppSlideRoute(
-                            page: const QuizScreen(
-                              title: 'Bài tập chương 1',
+                      // Lesson 1.4 Exercise
+                      _buildLessonCard(
+                        context,
+                        icon:
+                            Icons.description_outlined, // TODO: thay icon Figma
+                        iconBg: const Color(0xFFEBF2FE),
+                        title: '1.4 Bài tập chương 1',
+                        subtitle: 'Bài tập • 20 câu',
+                        onTap: () {
+                          Navigator.of(context).push(
+                            AppSlideRoute(
+                              page: const QuizScreen(title: 'Bài tập chương 1'),
                             ),
+                          );
+                        },
+                      ),
+
+                      const SizedBox(height: AppTheme.space16),
+
+                      // Collapsible Chapters
+                      _buildChapterRow(context, 'Chương 2: Đạo hàm', '0/5'),
+                      const SizedBox(height: AppTheme.space12),
+                      _buildChapterRow(context, 'Chương 3: Tích phân', '0/6'),
+                      const SizedBox(height: AppTheme.space12),
+                      _buildChapterRow(context, 'Chương 4: Ứng dụng', '0/4'),
+                    ] else ...[
+                      Text(
+                        '${course.title} · Chương ${widget.chapterNumber}',
+                        style: AppTheme.h3,
+                      ),
+                      const SizedBox(height: AppTheme.space12),
+                      for (final chapter in course.chapters)
+                        if (chapter.number == widget.chapterNumber)
+                          Text(chapter.title, style: AppTheme.body),
+                      const SizedBox(height: AppTheme.space12),
+                      _buildLessonCard(
+                        context,
+                        icon: Icons.description_outlined,
+                        iconBg: AppColors.primaryLight,
+                        title: 'Ôn tập cung – cầu',
+                        subtitle: 'Bài luyện tập • 10 câu',
+                        onTap: () => Navigator.of(context).push(
+                          AppSlideRoute(
+                            settings: const RouteSettings(
+                              name: PracticeListScreen.routeName,
+                            ),
+                            page: const PracticeListScreen(),
                           ),
-                        );
-                      },
-                    ),
-
-                    const SizedBox(height: AppTheme.space16),
-
-                    // Collapsible Chapters
-                    _buildChapterRow(context, 'Chương 2: Đạo hàm', '0/5'),
-                    const SizedBox(height: AppTheme.space12),
-                    _buildChapterRow(context, 'Chương 3: Tích phân', '0/6'),
-                    const SizedBox(height: AppTheme.space12),
-                    _buildChapterRow(context, 'Chương 4: Ứng dụng', '0/4'),
+                        ),
+                      ),
+                    ],
 
                     const SizedBox(height: AppTheme.space32),
                   ],
@@ -302,11 +356,7 @@ class _CourseContentScreenState extends State<CourseContentScreen> {
                 color: iconBg,
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: Icon(
-                icon,
-                color: AppColors.primary,
-                size: 28,
-              ),
+              child: Icon(icon, color: AppColors.primary, size: 28),
             ),
             const SizedBox(width: AppTheme.space16),
             Expanded(

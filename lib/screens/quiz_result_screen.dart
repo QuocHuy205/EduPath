@@ -14,7 +14,7 @@ class QuizResultScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.canvasSoft,
       body: SafeArea(
         child: Column(
           children: [
@@ -29,7 +29,10 @@ class QuizResultScreen extends StatelessWidget {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20), // TODO: thay icon Figma
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 20,
+                    ), // TODO: thay icon Figma
                     color: AppColors.textPrimary,
                   ),
                   Expanded(
@@ -54,38 +57,19 @@ class QuizResultScreen extends StatelessWidget {
             // Scrollable Content
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 child: Column(
                   children: [
                     const SizedBox(height: AppTheme.space16),
 
-                    // Illustration / Badge (using ImageSlot without creating fake images)
-                    Center(
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Container(
-                            width: 140,
-                            height: 140,
-                            decoration: BoxDecoration(
-                              color: AppColors.cardBackground,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: AppColors.border,
-                                width: 1,
-                              ),
-                            ),
-                            child: const Center(
-                              child: ImageSlot(
-                                assetPath: 'assets/images/quiz_result_badge.png',
-                                width: 110,
-                                height: 110,
-                                borderRadius: 55,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    const ImageSlot(
+                      assetPath: 'assets/images/quiz_result_badge.png',
+                      width: 160,
+                      height: 165,
+                      borderRadius: 0,
+                      fit: BoxFit.contain,
                     ),
 
                     const SizedBox(height: AppTheme.space16),
@@ -145,7 +129,8 @@ class QuizResultScreen extends StatelessWidget {
                         Expanded(
                           child: _buildResultStatCard(
                             bg: const Color(0xFFEFF6FF),
-                            icon: Icons.emoji_events_rounded, // TODO: thay icon Figma
+                            icon: Icons
+                                .emoji_events_rounded, // TODO: thay icon Figma
                             iconBg: AppColors.warning,
                             iconColor: AppColors.textWhite,
                             value: '85%',
@@ -167,7 +152,11 @@ class QuizResultScreen extends StatelessWidget {
                             child: OutlinedButton(
                               onPressed: () {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Xem đáp án chi tiết (giả lập)')),
+                                  const SnackBar(
+                                    content: Text(
+                                      'Xem đáp án chi tiết (giả lập)',
+                                    ),
+                                  ),
                                 );
                               },
                               style: OutlinedButton.styleFrom(
@@ -267,9 +256,7 @@ class QuizResultScreen extends StatelessWidget {
                       onTap: () {
                         Navigator.of(context).push(
                           AppSlideRoute(
-                            page: const QuizScreen(
-                              title: 'Bài tập nâng cao',
-                            ),
+                            page: const QuizScreen(title: 'Bài tập nâng cao'),
                           ),
                         );
                       },
@@ -306,15 +293,8 @@ class QuizResultScreen extends StatelessWidget {
           Container(
             width: 28,
             height: 28,
-            decoration: BoxDecoration(
-              color: iconBg,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              icon,
-              color: iconColor,
-              size: 16,
-            ),
+            decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
+            child: Icon(icon, color: iconColor, size: 16),
           ),
           const SizedBox(height: AppTheme.space8),
           Text(

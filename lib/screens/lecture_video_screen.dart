@@ -8,10 +8,7 @@ import '../widgets/image_slot.dart';
 class LectureVideoScreen extends StatefulWidget {
   final String title;
 
-  const LectureVideoScreen({
-    super.key,
-    this.title = '1.2 Giới hạn của hàm số',
-  });
+  const LectureVideoScreen({super.key, this.title = '1.2 Giới hạn của hàm số'});
 
   @override
   State<LectureVideoScreen> createState() => _LectureVideoScreenState();
@@ -40,7 +37,10 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20), // TODO: thay icon Figma
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 20,
+                    ), // TODO: thay icon Figma
                     color: AppColors.textPrimary,
                   ),
                   Expanded(
@@ -72,9 +72,13 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
 
                     // Video Player Area
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTheme.space16,
+                      ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusCard,
+                        ),
                         child: Container(
                           height: 200,
                           color: Colors.black,
@@ -83,7 +87,8 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
                             children: [
                               // Background Video Thumbnail ImageSlot
                               const ImageSlot(
-                                assetPath: 'assets/images/video_thumbnail_math.png',
+                                assetPath:
+                                    'assets/images/video_thumbnail_math.png',
                                 fit: BoxFit.cover,
                               ),
                               // Semi-transparent overlay
@@ -100,13 +105,16 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
                                     width: 52,
                                     height: 52,
                                     decoration: BoxDecoration(
-                                      color: Colors.black.withValues(alpha: 0.6),
+                                      color: Colors.black.withValues(
+                                        alpha: 0.6,
+                                      ),
                                       shape: BoxShape.circle,
                                     ),
                                     child: Icon(
                                       _isPlaying
                                           ? Icons.pause_rounded
-                                          : Icons.play_arrow_rounded, // TODO: thay icon Figma
+                                          : Icons
+                                                .play_arrow_rounded, // TODO: thay icon Figma
                                       color: Colors.white,
                                       size: 32,
                                     ),
@@ -128,14 +136,16 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
                                         value: 0.3,
                                         minHeight: 3,
                                         backgroundColor: Colors.white24,
-                                        valueColor: AlwaysStoppedAnimation<Color>(
-                                          AppColors.primaryAccent,
-                                        ),
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                              AppColors.primaryAccent,
+                                            ),
                                       ),
                                     ),
                                     const SizedBox(height: 6),
                                     Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
                                           '05:23 / 18:20',
@@ -148,13 +158,15 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
                                         Row(
                                           children: [
                                             Container(
-                                              padding: const EdgeInsets.symmetric(
-                                                horizontal: 6,
-                                                vertical: 2,
-                                              ),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 6,
+                                                    vertical: 2,
+                                                  ),
                                               decoration: BoxDecoration(
                                                 color: Colors.white24,
-                                                borderRadius: BorderRadius.circular(4),
+                                                borderRadius:
+                                                    BorderRadius.circular(4),
                                               ),
                                               child: Text(
                                                 '1x',
@@ -167,13 +179,15 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
                                             ),
                                             const SizedBox(width: 8),
                                             const Icon(
-                                              Icons.picture_in_picture_alt_rounded, // TODO: thay icon Figma
+                                              Icons
+                                                  .picture_in_picture_alt_rounded, // TODO: thay icon Figma
                                               color: Colors.white,
                                               size: 16,
                                             ),
                                             const SizedBox(width: 8),
                                             const Icon(
-                                              Icons.fullscreen_rounded, // TODO: thay icon Figma
+                                              Icons
+                                                  .fullscreen_rounded, // TODO: thay icon Figma
                                               color: Colors.white,
                                               size: 18,
                                             ),
@@ -194,7 +208,9 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
 
                     // Title
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTheme.space16,
+                      ),
                       child: Text(
                         widget.title,
                         style: GoogleFonts.inter(
@@ -209,37 +225,52 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
 
                     // Actions Row
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTheme.space16,
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           _buildActionButton(
-                            icon: Icons.thumb_up_alt_outlined, // TODO: thay icon Figma
+                            icon: Icons
+                                .thumb_up_alt_outlined, // TODO: thay icon Figma
                             label: '1.2K',
                             onTap: () {},
                           ),
                           _buildActionButton(
-                            icon: _isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded, // TODO: thay icon Figma
+                            icon: _isLiked
+                                ? Icons.favorite_rounded
+                                : Icons
+                                      .favorite_border_rounded, // TODO: thay icon Figma
                             label: 'Thích',
-                            iconColor: _isLiked ? AppColors.error : AppColors.textSecondary,
+                            iconColor: _isLiked
+                                ? AppColors.error
+                                : AppColors.textSecondary,
                             onTap: () {
                               setState(() => _isLiked = !_isLiked);
                             },
                           ),
                           _buildActionButton(
-                            icon: _isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, // TODO: thay icon Figma
+                            icon: _isSaved
+                                ? Icons.bookmark_rounded
+                                : Icons
+                                      .bookmark_border_rounded, // TODO: thay icon Figma
                             label: 'Lưu',
-                            iconColor: _isSaved ? AppColors.primary : AppColors.textSecondary,
+                            iconColor: _isSaved
+                                ? AppColors.primary
+                                : AppColors.textSecondary,
                             onTap: () {
                               setState(() => _isSaved = !_isSaved);
                             },
                           ),
                           _buildActionButton(
-                            icon: Icons.download_rounded, // TODO: thay icon Figma
+                            asset: 'assets/icons/ic_lecture_download.png',
                             label: 'Tải xuống',
                             onTap: () {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Đang tải bài giảng (giả lập)')),
+                                const SnackBar(
+                                  content: Text('Đang tải bài giảng (giả lập)'),
+                                ),
                               );
                             },
                           ),
@@ -256,7 +287,9 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
 
                     // Description
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTheme.space16,
+                      ),
                       child: Text(
                         'Trong bài học này, chúng ta sẽ tìm hiểu khái niệm giới hạn của hàm số, các quy tắc tính giới hạn và một số ví dụ minh họa.',
                         style: GoogleFonts.inter(
@@ -271,7 +304,9 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
 
                     // Section: Tài liệu đi kèm
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTheme.space16,
+                      ),
                       child: Text(
                         'Tài liệu đi kèm',
                         style: GoogleFonts.inter(
@@ -284,7 +319,9 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
                     const SizedBox(height: AppTheme.space12),
 
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTheme.space16,
+                      ),
                       child: _buildDocCard(
                         context,
                         title: 'Giới hạn hàm số.pdf',
@@ -294,7 +331,9 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
                     ),
                     const SizedBox(height: AppTheme.space12),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTheme.space16,
+                      ),
                       child: _buildDocCard(
                         context,
                         title: 'Bài tập.pdf',
@@ -307,7 +346,9 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
 
                     // Section: Bài giảng tiếp theo
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTheme.space16,
+                      ),
                       child: Text(
                         'Bài giảng tiếp theo',
                         style: GoogleFonts.inter(
@@ -320,12 +361,16 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
                     const SizedBox(height: AppTheme.space12),
 
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTheme.space16,
+                      ),
                       child: Container(
                         padding: const EdgeInsets.all(AppTheme.space12),
                         decoration: BoxDecoration(
                           color: AppColors.cardBackground,
-                          borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.radiusCard,
+                          ),
                           border: Border.all(color: AppColors.border, width: 1),
                         ),
                         child: Row(
@@ -365,10 +410,14 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
                               height: 36,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                border: Border.all(color: AppColors.primary, width: 1.5),
+                                border: Border.all(
+                                  color: AppColors.primary,
+                                  width: 1.5,
+                                ),
                               ),
                               child: const Icon(
-                                Icons.play_arrow_rounded, // TODO: thay icon Figma
+                                Icons
+                                    .play_arrow_rounded, // TODO: thay icon Figma
                                 color: AppColors.primary,
                                 size: 22,
                               ),
@@ -390,7 +439,8 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
   }
 
   Widget _buildActionButton({
-    required IconData icon,
+    IconData? icon,
+    String? asset,
     required String label,
     Color? iconColor,
     required VoidCallback onTap,
@@ -399,11 +449,10 @@ class _LectureVideoScreenState extends State<LectureVideoScreen> {
       onTap: onTap,
       child: Column(
         children: [
-          Icon(
-            icon,
-            color: iconColor ?? AppColors.textSecondary,
-            size: 22,
-          ),
+          if (asset != null)
+            Image.asset(asset, width: 20, height: 20)
+          else
+            Icon(icon, color: iconColor ?? AppColors.textSecondary, size: 22),
           const SizedBox(height: AppTheme.space4),
           Text(
             label,

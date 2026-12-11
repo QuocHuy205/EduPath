@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
-import 'main_navigation_screen.dart';
+import '../widgets/app_bottom_navigation.dart';
 import 'schedule_detail_screen.dart';
 
 /// Màn 71 – Lịch tháng
@@ -23,20 +23,51 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
   // Calendar dates representation: [day, inMonth, dotType (0: none, 1: green, 2: red, 3: blue)]
   final List<List<dynamic>> _daysData = [
     // Row 1
-    [28, false, 0], [29, false, 0], [30, false, 0], [31, false, 0], [1, true, 1], [2, true, 1], [3, true, 0],
+    [28, false, 0],
+    [29, false, 0],
+    [30, false, 0],
+    [31, false, 0],
+    [1, true, 1],
+    [2, true, 1],
+    [3, true, 0],
     // Row 2
-    [4, true, 3], [5, true, 1], [6, true, 1], [7, true, 1], [8, true, 3], [9, true, 1], [10, true, 0],
+    [4, true, 3],
+    [5, true, 1],
+    [6, true, 1],
+    [7, true, 1],
+    [8, true, 3],
+    [9, true, 1],
+    [10, true, 0],
     // Row 3
-    [11, true, 1], [12, true, 0], [13, true, 2], [14, true, 1], [15, true, 0], [16, true, 1], [17, true, 0],
+    [11, true, 1],
+    [12, true, 0],
+    [13, true, 2],
+    [14, true, 1],
+    [15, true, 0],
+    [16, true, 1],
+    [17, true, 0],
     // Row 4
-    [18, true, 2], [19, true, 3], [20, true, 1], [21, true, 1], [22, true, 2], [23, true, 0], [24, true, 0],
+    [18, true, 2],
+    [19, true, 3],
+    [20, true, 1],
+    [21, true, 1],
+    [22, true, 2],
+    [23, true, 0],
+    [24, true, 0],
     // Row 5
-    [25, true, 1], [26, true, 1], [27, true, 3], [28, true, 1], [29, true, 1], [30, true, 1], [1, false, 0],
+    [25, true, 1],
+    [26, true, 1],
+    [27, true, 3],
+    [28, true, 1],
+    [29, true, 1],
+    [30, true, 1],
+    [1, false, 0],
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const AppBottomNavigation(),
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
@@ -97,9 +128,17 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
                       children: [
                         _buildFilterChip(0, 'Tất cả (26)', AppColors.primary),
                         const SizedBox(width: AppTheme.space8),
-                        _buildFilterChip(1, 'Ca học trên lớp (18)', AppColors.cardBackground),
+                        _buildFilterChip(
+                          1,
+                          'Ca học trên lớp (18)',
+                          AppColors.cardBackground,
+                        ),
                         const SizedBox(width: AppTheme.space8),
-                        _buildFilterChip(2, 'Lịch thi (4)', const Color(0xFFFEE2E2)),
+                        _buildFilterChip(
+                          2,
+                          'Lịch thi (4)',
+                          const Color(0xFFFEE2E2),
+                        ),
                       ],
                     ),
 
@@ -117,7 +156,8 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
                         Row(
                           children: [
                             const Icon(
-                              Icons.calendar_today_rounded, // TODO: thay icon Figma
+                              Icons
+                                  .calendar_today_rounded, // TODO: thay icon Figma
                               size: 18,
                               color: AppColors.primary,
                             ),
@@ -191,9 +231,6 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
                 ),
               ),
             ),
-
-            // Fixed Bottom Navigation Bar
-            _buildBottomNav(context),
           ],
         ),
       ),
@@ -242,7 +279,10 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.primaryLight,
                       borderRadius: BorderRadius.circular(8),
@@ -258,7 +298,10 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
                   ),
                   const SizedBox(width: AppTheme.space4),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.primaryLight,
                       borderRadius: BorderRadius.circular(8),
@@ -327,7 +370,9 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
                       width: 28,
                       height: 28,
                       decoration: BoxDecoration(
-                        color: isSelected ? AppColors.primary : Colors.transparent,
+                        color: isSelected
+                            ? AppColors.primary
+                            : Colors.transparent,
                         shape: BoxShape.circle,
                       ),
                       child: Center(
@@ -335,14 +380,18 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
                           '$day',
                           style: GoogleFonts.inter(
                             fontSize: 13,
-                            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                            fontWeight: isSelected
+                                ? FontWeight.w700
+                                : FontWeight.w500,
                             color: isSelected
                                 ? AppColors.textWhite
                                 : (inMonth
-                                    ? (index % 7 == 6
-                                        ? const Color(0xFFDC2626)
-                                        : AppColors.textPrimary)
-                                    : AppColors.textSecondary.withValues(alpha: 0.4)),
+                                      ? (index % 7 == 6
+                                            ? const Color(0xFFDC2626)
+                                            : AppColors.textPrimary)
+                                      : AppColors.textSecondary.withValues(
+                                          alpha: 0.4,
+                                        )),
                           ),
                         ),
                       ),
@@ -356,8 +405,8 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
                           color: dotType == 1
                               ? AppColors.primary
                               : (dotType == 2
-                                  ? const Color(0xFFDC2626)
-                                  : const Color(0xFF2563EB)),
+                                    ? const Color(0xFFDC2626)
+                                    : const Color(0xFF2563EB)),
                           shape: BoxShape.circle,
                         ),
                       )
@@ -465,7 +514,9 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
           decoration: BoxDecoration(
             color: isSelected
                 ? AppColors.primary
-                : (index == 2 ? const Color(0xFFFEF2F2) : AppColors.cardBackground),
+                : (index == 2
+                      ? const Color(0xFFFEF2F2)
+                      : AppColors.cardBackground),
             borderRadius: BorderRadius.circular(AppTheme.radiusButton),
             border: Border.all(
               color: isSelected ? AppColors.primary : AppColors.border,
@@ -480,7 +531,9 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                 color: isSelected
                     ? AppColors.textWhite
-                    : (index == 2 ? const Color(0xFFDC2626) : AppColors.textPrimary),
+                    : (index == 2
+                          ? const Color(0xFFDC2626)
+                          : AppColors.textPrimary),
               ),
             ),
           ),
@@ -595,7 +648,9 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
                         value: 0.92,
                         minHeight: 6,
                         backgroundColor: Color(0xFFE2E8F0),
-                        valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          AppColors.primary,
+                        ),
                       ),
                     ),
                   ],
@@ -633,7 +688,9 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
                         value: 14 / 18,
                         minHeight: 6,
                         backgroundColor: Color(0xFFE2E8F0),
-                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF1E3A8A)),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          Color(0xFF1E3A8A),
+                        ),
                       ),
                     ),
                   ],
@@ -716,110 +773,6 @@ class _MonthlyScheduleScreenState extends State<MonthlyScheduleScreen> {
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBottomNav(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.cardBackground,
-        border: Border(
-          top: BorderSide(
-            color: AppColors.border,
-            width: 1,
-          ),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 64,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildNavItem(
-                context,
-                index: 0,
-                label: 'Trang chủ',
-                icon: Icons.home_outlined,
-                isActive: false,
-              ),
-              _buildNavItem(
-                context,
-                index: 1,
-                label: 'Khám phá',
-                icon: Icons.search_rounded,
-                isActive: false,
-              ),
-              _buildNavItem(
-                context,
-                index: 2,
-                label: 'Học tập',
-                icon: Icons.article_rounded,
-                isActive: true,
-              ),
-              _buildNavItem(
-                context,
-                index: 3,
-                label: 'Yêu thích',
-                icon: Icons.favorite_outline_rounded,
-                isActive: false,
-              ),
-              _buildNavItem(
-                context,
-                index: 4,
-                label: 'Cá nhân',
-                icon: Icons.person_outline_rounded,
-                isActive: false,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNavItem(
-    BuildContext context, {
-    required int index,
-    required String label,
-    required IconData icon,
-    required bool isActive,
-  }) {
-    final color = isActive ? AppColors.primary : AppColors.textSecondary;
-
-    return Expanded(
-      child: InkWell(
-        onTap: () {
-          Navigator.of(context).pushAndRemoveUntil(
-            PageRouteBuilder(
-              pageBuilder: (context, animation, secondaryAnimation) =>
-                  MainNavigationScreen(initialIndex: index),
-              transitionDuration: Duration.zero,
-            ),
-            (route) => false,
-          );
-        },
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              color: color,
-              size: 22,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
-                color: color,
-              ),
-            ),
-          ],
         ),
       ),
     );

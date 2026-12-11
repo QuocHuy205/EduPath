@@ -5,16 +5,14 @@ import '../theme/app_theme.dart';
 import '../theme/app_route.dart';
 import '../data/mock_data.dart';
 import '../widgets/image_slot.dart';
+import '../widgets/app_bottom_navigation.dart';
 import 'course_detail_screen.dart';
 
 /// Màn 15 – Kết quả tìm kiếm
 class SearchResultScreen extends StatefulWidget {
   final String initialQuery;
 
-  const SearchResultScreen({
-    super.key,
-    this.initialQuery = 'Toán cao cấp',
-  });
+  const SearchResultScreen({super.key, this.initialQuery = 'Toán cao cấp'});
 
   @override
   State<SearchResultScreen> createState() => _SearchResultScreenState();
@@ -22,6 +20,7 @@ class SearchResultScreen extends StatefulWidget {
 
 class _SearchResultScreenState extends State<SearchResultScreen> {
   late TextEditingController _searchController;
+  late String _query;
   int _selectedFilter = 0;
 
   final List<String> _filters = ['Tất cả', 'Bài giảng', 'Tài liệu'];
@@ -29,6 +28,7 @@ class _SearchResultScreenState extends State<SearchResultScreen> {
   @override
   void initState() {
     super.initState();
+    _query = widget.initialQuery;
     _searchController = TextEditingController(text: widget.initialQuery);
   }
 
@@ -40,9 +40,10 @@ class _SearchResultScreenState extends State<SearchResultScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final results = MockData.searchResults;
+    final results = MockData.searchCourses(_query);
 
     return Scaffold(
+      bottomNavigationBar: const AppBottomNavigation(),
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
@@ -59,15 +60,13 @@ class _SearchResultScreenState extends State<SearchResultScreen> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 20,
+                    ),
                     color: AppColors.textPrimary,
                   ),
-                  Expanded(
-                    child: Text(
-                      'Kết quả tìm kiếm',
-                      style: AppTheme.h2,
-                    ),
-                  ),
+                  Expanded(child: Text('Kết quả tìm kiếm', style: AppTheme.h2)),
                   Image.asset(
                     'assets/images/logo.png',
                     height: 32,
@@ -84,7 +83,9 @@ class _SearchResultScreenState extends State<SearchResultScreen> {
               padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
               child: Container(
                 height: 48,
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space16,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.cardBackground,
                   borderRadius: BorderRadius.circular(AppTheme.radiusInput),
@@ -101,6 +102,8 @@ class _SearchResultScreenState extends State<SearchResultScreen> {
                     Expanded(
                       child: TextField(
                         controller: _searchController,
+                        textInputAction: TextInputAction.search,
+                        onSubmitted: (value) => setState(() => _query = value),
                         decoration: const InputDecoration(
                           border: InputBorder.none,
                           enabledBorder: InputBorder.none,
@@ -126,7 +129,7 @@ class _SearchResultScreenState extends State<SearchResultScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
               child: Text(
-                'Tìm thấy ${results.length * 3} kết quả',
+                'Tìm thấy ${results.length} kết quả',
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: AppColors.textSecondary,
@@ -183,17 +186,25 @@ class _SearchResultScreenState extends State<SearchResultScreen> {
 
             // Course list
             Expanded(
-              child: ListView.separated(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppTheme.space16,
-                ),
-                itemCount: results.length,
-                separatorBuilder: (_, _) => const SizedBox(height: AppTheme.space12),
-                itemBuilder: (context, index) {
-                  final course = results[index];
-                  return _buildCourseCard(context, course);
-                },
-              ),
+              child: results.isEmpty
+                  ? Center(
+                      child: Text(
+                        'Không có kết quả phù hợp',
+                        style: AppTheme.body,
+                      ),
+                    )
+                  : ListView.separated(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTheme.space16,
+                      ),
+                      itemCount: results.length,
+                      separatorBuilder: (_, _) =>
+                          const SizedBox(height: AppTheme.space12),
+                      itemBuilder: (context, index) {
+                        final course = results[index];
+                        return _buildCourseCard(context, course);
+                      },
+                    ),
             ),
           ],
         ),
@@ -204,9 +215,9 @@ class _SearchResultScreenState extends State<SearchResultScreen> {
   Widget _buildCourseCard(BuildContext context, CourseModel course) {
     return GestureDetector(
       onTap: () {
-        Navigator.of(context).push(
-          AppSlideRoute(page: CourseDetailScreen(course: course)),
-        );
+        Navigator.of(
+          context,
+        ).push(AppSlideRoute(page: CourseDetailScreen(course: course)));
       },
       child: Container(
         padding: const EdgeInsets.all(AppTheme.space16),
